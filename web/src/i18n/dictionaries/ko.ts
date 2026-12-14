@@ -340,7 +340,7 @@ export const ko: Dictionary = {
       title: "API 키",
       body: "에이전트가 이 키로 MCP를 통해 픽스를 잠금 해제합니다.",
       copy: "API 키 복사",
-      fresh: "지금 복사해 안전한 곳에 따로 보관해 두세요. 전체 키는 다시 표시되지 않습니다.",
+      fresh: "API 키를 복사해 안전한 곳에 보관해 두세요. 이 키는 다시 확인할 수 없습니다.",
       generate: "새 키 발급",
     },
     mcp: {

@@ -354,7 +354,7 @@ export const en = {
       body: "Your agent uses this key to unlock fixes through MCP.",
       copy: "Copy API key",
       fresh:
-        "Copy and store this key somewhere safe now. You won't see the full key again.",
+        "Copy the API key and save it somewhere safe. You won't be able to see it again.",
       generate: "Generate New Key",
     },
     mcp: {
