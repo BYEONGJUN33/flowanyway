@@ -1,6 +1,6 @@
 {
   "name": "flowanyway-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Verified bug-fix cache MCP server for AI coding agents (Claude Code, Cursor, Windsurf, Antigravity)",
   "type": "module",
   "bin": {
@@ -21,10 +21,10 @@
     "supabase",
     "http-402"
   ],
-  "homepage": "https://flowanyway.com",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/BYEONGJUN33/flowanyway.git"
+  "homepage": "https://flowanyway.com/docs",
+  "bugs": {
+    "url": "https://flowanyway.com/docs",
+    "email": "support@flowanyway.com"
   },
   "license": "MIT",
   "engines": {

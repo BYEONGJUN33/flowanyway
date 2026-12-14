@@ -4,6 +4,7 @@ import {
   checkApiRateLimit,
   getClientIp,
 } from "@/lib/api-auth";
+import { redactSensitiveText } from "@/lib/preview-guard";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 
 const MIN_SECONDS_BEFORE_REFUND = 10;
@@ -115,8 +116,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Guard 2: Require remaining error output as proof of attempt
-  const failLog = (body.failure_error_log ?? "").trim();
+  // Guard 2: Require remaining error output as proof of attempt (scrub secrets before evaluation)
+  const failLog = redactSensitiveText((body.failure_error_log ?? "").trim(), 1000);
   if (failLog.length < MIN_FAILURE_LOG_LENGTH) {
     return NextResponse.json(
       {
@@ -171,17 +172,33 @@ export async function POST(req: NextRequest) {
   }
 
   const refundUsd = Number(updatedPurchase.amount_paid_usd) || 0;
-  const { data: profile } = await admin
-    .from("profiles")
-    .select("credit_balance_usd")
-    .eq("id", auth.userId)
-    .single();
+  let newBalance = 0;
 
-  const newBalance = Number((Number(profile?.credit_balance_usd ?? 0) + refundUsd).toFixed(4));
-  await admin
-    .from("profiles")
-    .update({ credit_balance_usd: newBalance })
-    .eq("id", auth.userId);
+  const { data: adjRows, error: adjErr } = await admin.rpc(
+    "adjust_credit_balance_atomic",
+    {
+      p_user_id: auth.userId,
+      p_delta_usd: refundUsd,
+    },
+  );
+
+  if (!adjErr && Array.isArray(adjRows) && adjRows[0]?.ok) {
+    newBalance = Number(adjRows[0].new_balance_usd);
+  } else {
+    const { data: profile } = await admin
+      .from("profiles")
+      .select("credit_balance_usd")
+      .eq("id", auth.userId)
+      .single();
+
+    newBalance = Number(
+      (Number(profile?.credit_balance_usd ?? 0) + refundUsd).toFixed(4),
+    );
+    await admin
+      .from("profiles")
+      .update({ credit_balance_usd: newBalance })
+      .eq("id", auth.userId);
+  }
 
   // Update solution success rate & auto-archive if <60% after >=3 attempts
   const { data: sol } = await admin

@@ -89,19 +89,23 @@ export async function POST(req: NextRequest) {
     };
   };
 
-  if (event.type !== "order.paid") {
+  const isPaid = event.type === "order.paid";
+  const isRefunded = event.type === "order.refunded";
+
+  if (!isPaid && !isRefunded) {
     return NextResponse.json({ received: true, ignored_type: event.type });
   }
 
   const userId = event.data?.metadata?.user_id;
   const metaCredit = Number(event.data?.metadata?.credit_usd ?? 0);
   const fallbackCents = Number(event.data?.total_amount ?? event.data?.amount ?? 0);
-  const creditToAdd = metaCredit > 0 ? metaCredit : fallbackCents / 100;
+  const grossCreditUsd = metaCredit > 0 ? metaCredit : fallbackCents / 100;
 
-  if (!userId || creditToAdd <= 0) {
+  if (!userId || grossCreditUsd <= 0) {
     return NextResponse.json({ error: "MISSING_METADATA" }, { status: 400 });
   }
 
+  const deltaUsd = isRefunded ? -grossCreditUsd : grossCreditUsd;
   const admin = createSupabaseAdminClient();
 
   // Idempotency claim: insert webhook_id PK first; if duplicate (23505), return 200 immediately
@@ -112,7 +116,7 @@ export async function POST(req: NextRequest) {
       provider: "polar",
       event_type: event.type,
       user_id: userId,
-      credited_usd: creditToAdd,
+      credited_usd: deltaUsd,
     });
 
   if (claimErr) {
@@ -125,24 +129,39 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const { data: profile } = await admin
-    .from("profiles")
-    .select("credit_balance_usd")
-    .eq("id", userId)
-    .single();
-
-  const updatedBalance = Number(
-    (Number(profile?.credit_balance_usd ?? 0) + creditToAdd).toFixed(4),
+  let updatedBalance = 0;
+  const { data: adjRows, error: adjErr } = await admin.rpc(
+    "adjust_credit_balance_atomic",
+    {
+      p_user_id: userId,
+      p_delta_usd: deltaUsd,
+    },
   );
 
-  await admin
-    .from("profiles")
-    .update({ credit_balance_usd: updatedBalance })
-    .eq("id", userId);
+  if (!adjErr && Array.isArray(adjRows) && adjRows[0]?.ok) {
+    updatedBalance = Number(adjRows[0].new_balance_usd);
+  } else {
+    const { data: profile } = await admin
+      .from("profiles")
+      .select("credit_balance_usd")
+      .eq("id", userId)
+      .single();
+
+    updatedBalance = Math.max(
+      0,
+      Number((Number(profile?.credit_balance_usd ?? 0) + deltaUsd).toFixed(4)),
+    );
+
+    await admin
+      .from("profiles")
+      .update({ credit_balance_usd: updatedBalance })
+      .eq("id", userId);
+  }
 
   return NextResponse.json({
     received: true,
-    credited_usd: creditToAdd,
+    event_type: event.type,
+    delta_usd: deltaUsd,
     new_balance_usd: updatedBalance,
   });
 }

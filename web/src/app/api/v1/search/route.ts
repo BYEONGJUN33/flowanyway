@@ -5,6 +5,10 @@ import {
   getClientIp,
 } from "@/lib/api-auth";
 import { getFixes } from "@/lib/data";
+import {
+  buildPublicDiagnosticTeaser,
+  redactSensitiveText,
+} from "@/lib/preview-guard";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 
 const CONFIDENCE_UNLOCK_CUTOFF = 0.75;
@@ -113,26 +117,48 @@ export async function POST(req: NextRequest) {
     .sort((a, b) => b.confidence - a.confidence)
     .slice(0, 5);
 
-  const topConfidence = ranked[0]?.confidence ?? 0;
+  const topMatch = ranked[0];
+  const topConfidence = topMatch?.confidence ?? 0;
   const hasHighConfidenceMatch = topConfidence >= CONFIDENCE_UNLOCK_CUTOFF;
+
+  // Record scrubbed search telemetry (especially misses) for data-driven catalog expansion
+  try {
+    const admin = createSupabaseAdminClient();
+    await admin.from("search_logs").insert({
+      query_sanitized: redactSensitiveText(errorQuery, 500),
+      framework_filter: body.framework
+        ? redactSensitiveText(body.framework, 80)
+        : null,
+      matches_count: ranked.length,
+      top_confidence: topConfidence,
+      top_solution_slug: topMatch?.fix.slug ?? null,
+      is_miss: !hasHighConfidenceMatch,
+      user_id: authInfo?.userId ?? null,
+    });
+  } catch {
+    // Non-blocking: never fail or stall agent search if telemetry table is unavailable
+  }
 
   return NextResponse.json({
     matches_count: ranked.length,
-    high_confidence_match_available: hasHighConfidenceMatch,
+    match_status: hasHighConfidenceMatch
+      ? "exact_match_available"
+      : "no_exact_match",
+    unlock_available: hasHighConfidenceMatch,
     confidence_cutoff_rule: CONFIDENCE_UNLOCK_CUTOFF,
-    ...(creditBalanceUsd !== null ? { account_credit_balance_usd: creditBalanceUsd } : {}),
-    guidance_for_ai: hasHighConfidenceMatch
-      ? "A high-confidence (>=0.75) multi-stage verified fix matches this error. Verify framework & error_signature in free_previews, then call unlock_solution to save user tokens."
-      : "No high-confidence (>=0.75) exact match found. Do NOT spend user credits unless a listed error_signature strictly matches your exact bug; otherwise solve locally.",
+    ...(creditBalanceUsd !== null
+      ? { account_credit_balance_usd: creditBalanceUsd }
+      : {}),
     free_previews: ranked.map(({ fix, confidence }) => ({
       solution_id: fix.id,
       slug: fix.slug,
       match_confidence: confidence,
-      recommended_to_unlock: confidence >= CONFIDENCE_UNLOCK_CUTOFF,
+      meets_unlock_threshold: confidence >= CONFIDENCE_UNLOCK_CUTOFF,
       title: fix.title,
       framework: `${fix.frameworkLabel} (${fix.version})`,
       error_signature: fix.errorMessage,
-      root_cause_summary: fix.rootCause,
+      diagnostic_summary: buildPublicDiagnosticTeaser(fix),
+      patch_scope: fix.diffStats,
       verification_score: `${fix.auditScore}/100`,
       ts_compiled: fix.tsCompiled,
       price_usd: fix.priceUsd,

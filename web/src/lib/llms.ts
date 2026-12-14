@@ -1,3 +1,4 @@
+import { buildPublicDiagnosticTeaser } from "./preview-guard";
 import { site } from "./site";
 import type { SolutionPreview } from "./types";
 
@@ -43,7 +44,7 @@ export function buildLlmsDocument(
     "## MCP & HTTP 402 API Specification",
     `- MCP Install Command: \`${site.installCommand}\` (env: \`FLOWANYWAY_API_KEY=faw_live_...\`)`,
     "- Free Starter Access: Sign in via GitHub OAuth for 5 starter unlocks with no credit card required.",
-    `- Free Search Endpoint: \`POST ${site.url}/api/v1/search\` (no auth required) -> body \`{"error_query": "<error message>", "framework": "<optional>"}\` -> returns confidence score, \`verification_score\`, \`ts_compiled\`, and \`root_cause_summary\`.`,
+    `- Free Search Endpoint: \`POST ${site.url}/api/v1/search\` (no auth required) -> body \`{"error_query": "<error message>", "framework": "<optional>"}\` -> returns confidence score, \`verification_score\`, \`ts_compiled\`, and \`diagnostic_summary\`.`,
     `- Unlock Endpoint (HTTP 402 ready): \`POST ${site.url}/api/v1/unlock\` with \`Authorization: Bearer faw_live_...\` and \`{"solution_id": "<id-or-slug>"}\` -> returns verified patch envelope or HTTP 402 checkout metadata when balance is empty.`,
     `- Outcome Feedback Endpoint: \`POST ${site.url}/api/v1/report\` with \`{"solution_id": "...", "worked": true|false, "failure_error_log": "..."}\`.`,
     "",
@@ -93,7 +94,7 @@ export function buildLlmsDocument(
           `- Stack: ${item.frameworkLabel} (${item.version}) | Tags: ${item.tags.join(", ")}`,
           `- Verification: ${item.auditScore}/100 | TypeScript Compiled: ${item.tsCompiled} | Price: $${item.priceUsd.toFixed(2)} | Est. Quota Saved: $${item.estimatedSavingsUsd.toFixed(2)}`,
           `- Error Signature: \`${cleanText(item.errorMessage)}\``,
-          `- Root Cause: ${cleanText(item.rootCause)}`,
+          `- Diagnostic Scope: ${buildPublicDiagnosticTeaser(item)}`,
           `- Agent Retrieval: Unlock exact code diff via MCP (\`${site.installCommand}\`) or \`POST ${site.url}/api/v1/unlock\` with \`solution_id: "${item.slug}"\``,
         );
       }

@@ -37,5 +37,6 @@ data/solutions_payload.json
 # Local agent / internal handoff files
 .claude/
 web/.claude/
+cross-validation/
 CLAUDE_FABLE_PROMPT.md
 HANDOFF_FOR_CLAUDE.md

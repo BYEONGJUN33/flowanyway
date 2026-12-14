@@ -262,18 +262,18 @@ const planCopy: Record<
 > = {
   en: {
     free: { headline: "5 Free Unlocks", note: "No credit card required" },
-    starter: { headline: "40 Quick Fixes", note: "Low-friction first top-up" },
-    builder: { headline: "100+ Fixes", note: "Auto-topup ready" },
+    starter: { headline: "$2 prepaid credits", note: "Pay per unlock ($0.05-$0.50)" },
+    builder: { headline: "$5 prepaid credits", note: "One-time pack, no subscription" },
     pro: {
-      headline: "220+ Fixes",
-      note: "Includes deep architectural recipes",
+      headline: "$10 prepaid credits",
+      note: "Covers deep fixes & future releases",
     },
   },
   ko: {
     free: { headline: "무료 잠금 해제 5회", note: "신용카드 불필요" },
-    starter: { headline: "빠른 픽스 40회", note: "부담 없는 첫 충전" },
-    builder: { headline: "픽스 100회 이상", note: "자동 충전 가능" },
-    pro: { headline: "픽스 220회 이상", note: "심층 아키텍처 레시피 포함" },
+    starter: { headline: "$2 선불 크레딧", note: "건당 차감 ($0.05~$0.50)" },
+    builder: { headline: "$5 선불 크레딧", note: "1회 결제, 자동 구독 없음" },
+    pro: { headline: "$10 선불 크레딧", note: "심층 패치 및 신규 릴리스 포함" },
   },
 };
 

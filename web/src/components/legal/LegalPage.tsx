@@ -18,7 +18,7 @@ const LEGAL_CONTENT: Record<
 > = {
   en: {
     terms: {
-      updated: "Last updated: December 14, 2026",
+      updated: "Last updated: December 15, 2026",
       sections: [
         {
           heading: "1. Service & License",
@@ -36,7 +36,7 @@ const LEGAL_CONTENT: Record<
         {
           heading: "3. Limitation of Liability",
           paragraphs: [
-            `TO THE MAXIMUM EXTENT PERMITTED BY LAW, ${site.name.toUpperCase()} AND ITS OPERATOR SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR SERVICE-INTERRUPTION DAMAGES, LOSS OF DATA, OR LOSS OF PROFITS. TOTAL CUMULATIVE LIABILITY FOR ANY CLAIM SHALL NOT EXCEED THE AMOUNT YOU ACTUALLY PAID FOR THE SPECIFIC UNLOCK TRANSACTION GIVING RISE TO THE CLAIM (OR $2.00 USD IF NO SPECIFIC PAID UNLOCK APPLIES).`,
+            `TO THE MAXIMUM EXTENT PERMITTED BY LAW (AND EXCEPT FOR LIABILITY THAT CANNOT BE EXCLUDED UNDER MANDATORY APPLICABLE LAW, SUCH AS WILLFUL MISCONDUCT OR GROSS NEGLIGENCE), ${site.name.toUpperCase()} AND ITS OPERATOR SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR SERVICE-INTERRUPTION DAMAGES, LOSS OF DATA, OR LOSS OF PROFITS. TOTAL CUMULATIVE LIABILITY FOR ANY CLAIM SHALL NOT EXCEED THE AMOUNT YOU ACTUALLY PAID FOR THE SPECIFIC UNLOCK TRANSACTION GIVING RISE TO THE CLAIM (OR $2.00 USD IF NO SPECIFIC PAID UNLOCK APPLIES).`,
           ],
         },
         {
@@ -45,10 +45,17 @@ const LEGAL_CONTENT: Record<
             "Accounts use GitHub OAuth. Starter credits are limited to one eligible account per developer. Automated multi-account creation, scraping, or abusive refund activity may result in account suspension.",
           ],
         },
+        {
+          heading: "5. Operator, Eligibility & Governing Law",
+          paragraphs: [
+            `${site.name} is operated as an independent developer service reachable at ${site.supportEmail}. You must be at least 18 years old (or the age of majority in your jurisdiction) to purchase credit packs.`,
+            "These Terms are governed by the laws of the Republic of Korea, without prejudice to mandatory consumer protection rules in your country of residence.",
+          ],
+        },
       ],
     },
     privacy: {
-      updated: "Last updated: December 14, 2026",
+      updated: "Last updated: December 15, 2026",
       sections: [
         {
           heading: "1. Zero Password & Card Storage",
@@ -59,8 +66,8 @@ const LEGAL_CONTENT: Record<
         {
           heading: "2. Minimal Data Processed",
           paragraphs: [
-            "We store only your GitHub username, account identifier, email from OAuth, one-way SHA-256 hashes of API keys (never raw keys), error search queries, and credit ledger records.",
-            "Do not include real secrets or .env credentials in search queries.",
+            "We store only your GitHub username, account identifier, email from OAuth, one-way SHA-256 hashes of API keys (never raw keys), redacted error search queries (for catalog quality analytics), and credit ledger records.",
+            "Common secret/token patterns are automatically scrubbed server-side before logging, but you must still avoid sending real secrets or .env credentials in search queries.",
           ],
         },
         {
@@ -92,7 +99,7 @@ const LEGAL_CONTENT: Record<
   },
   ko: {
     terms: {
-      updated: "최종 업데이트: 2026년 12월 14일",
+      updated: "최종 업데이트: 2026년 12월 15일",
       sections: [
         {
           heading: "1. 서비스 및 이용 라이선스",
@@ -110,7 +117,7 @@ const LEGAL_CONTENT: Record<
         {
           heading: "3. 책임의 제한",
           paragraphs: [
-            `관련 법령이 허용하는 최대 범위 내에서 ${site.name} 및 운영자는 간접·부수적·결과적 손해, 데이터 손실, 영업 손실 또는 서비스 중단에 대해 책임을 지지 않으며, 어떠한 경우에도 총 배상 책임 한도는 해당 청구의 직접 원인이 된 단일 잠금 해제 거래에서 사용자가 실제 유료 결제한 금액(특정 유료 잠금 해제 거래가 없는 경우 미화 $2.00 상당액)을 초과하지 않습니다.`,
+            `관련 법령이 허용하는 최대 범위 내에서 ${site.name} 및 운영자는 간접·부수적·결과적 손해, 데이터 손실, 영업 손실 또는 서비스 중단에 대해 책임을 지지 않으며, 총 배상 책임 한도는 해당 청구의 직접 원인이 된 단일 잠금 해제 거래에서 사용자가 실제 유료 결제한 금액(특정 유료 잠금 해제 거래가 없는 경우 미화 $2.00 상당액)을 초과하지 않습니다. 단, 관련 강행 법령상 면책이 허용되지 않는 고의 또는 중과실로 인한 손해는 제외합니다.`,
           ],
         },
         {
@@ -119,10 +126,17 @@ const LEGAL_CONTENT: Record<
             "시작 크레딧은 적격 GitHub 계정 1개당 1회 제공됩니다. 다계정 생성, 무단 스크래핑, 비정상적인 반복 환불 요청 등 악용 행위 시 서비스 이용이 제한될 수 있습니다.",
           ],
         },
+        {
+          heading: "5. 운영자, 이용 연령 및 준거법",
+          paragraphs: [
+            `${site.name}는 독립 개발자 서비스로 운영되며, 운영 문의는 ${site.supportEmail}로 접수합니다. 유료 크레딧 구매는 만 18세 이상(또는 거주 국가의 성년 기준) 이용자만 가능합니다.`,
+            "본 약관은 대한민국 법령을 준거법으로 하며, 이용자 거주 국가의 강행 소비자 보호 규정을 침해하지 않습니다.",
+          ],
+        },
       ],
     },
     privacy: {
-      updated: "최종 업데이트: 2026년 12월 14일",
+      updated: "최종 업데이트: 2026년 12월 15일",
       sections: [
         {
           heading: "1. 비밀번호 및 카드 정보 미보관",
@@ -133,7 +147,7 @@ const LEGAL_CONTENT: Record<
         {
           heading: "2. 최소 수집 정보",
           paragraphs: [
-            "GitHub 사용자명·이메일·계정 식별자, 단방향 SHA-256 해시 처리된 API 키(원문 미보관), 에러 검색어 및 크레딧 사용 기록만 처리합니다. 검색어에 개인 비밀키(.env)를 포함하지 마세요.",
+            "GitHub 사용자명·이메일·계정 식별자, 단방향 SHA-256 해시 처리된 API 키(원문 미보관), 비밀키 패턴이 자동 마스킹된 에러 검색어(품질 개선용) 및 크레딧 사용 기록만 처리합니다. 검색어에 개인 비밀키(.env)를 포함하지 마세요.",
           ],
         },
         {
