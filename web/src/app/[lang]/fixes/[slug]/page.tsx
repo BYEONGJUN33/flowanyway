@@ -10,7 +10,6 @@ import { Container } from "@/components/layout/Container";
 import { Card } from "@/components/ui/Card";
 import { getLocale, getT } from "@/i18n/server";
 import { getFixBySlug, getFixes } from "@/lib/data";
-import { buildPublicDiagnosticTeaser } from "@/lib/preview-guard";
 import { site } from "@/lib/site";
 
 type Props = PageProps<"/[lang]/fixes/[slug]">;
@@ -27,16 +26,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!fix) return { title: (await getT()).meta.fixNotFound };
 
   const canonicalUrl = `${site.url}/fixes/${fix.slug}`;
-  const teaser = buildPublicDiagnosticTeaser(fix);
   return {
     title: `${fix.title} (${fix.frameworkLabel} ${fix.version})`,
-    description: `${fix.errorMessage.slice(0, 120)} - ${teaser.slice(0, 180)}`,
+    description: `${fix.errorMessage.slice(0, 120)} - ${fix.rootCause.slice(0, 180)}`,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
       title: `${fix.title} · ${site.name}`,
-      description: teaser.slice(0, 200),
+      description: fix.rootCause.slice(0, 200),
       url: locale === "en" ? canonicalUrl : `${site.url}/${locale}/fixes/${fix.slug}`,
       type: "article",
       siteName: site.name,
@@ -60,7 +58,6 @@ async function FixContent({ params }: Pick<Props, "params">) {
   if (!fix) notFound();
 
   const canonicalUrl = `${site.url}/fixes/${fix.slug}`;
-  const diagnosticTeaser = buildPublicDiagnosticTeaser(fix);
 
   // Schema.org TechArticle + FAQPage JSON-LD for GEO (ChatGPT, Claude, Perplexity, Google)
   const jsonLd = {
@@ -69,7 +66,7 @@ async function FixContent({ params }: Pick<Props, "params">) {
       {
         "@type": "TechArticle",
         headline: fix.title,
-        description: diagnosticTeaser,
+        description: fix.rootCause,
         dateModified: fix.verifiedAt,
         url: canonicalUrl,
         author: {
@@ -92,7 +89,7 @@ async function FixContent({ params }: Pick<Props, "params">) {
             name: `What causes "${fix.errorMessage}" in ${fix.frameworkLabel} (${fix.version})?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `${diagnosticTeaser} Verified (${fix.auditScore}/100) code diff is delivered via the FlowAnyway MCP server (${site.installCommand}).`,
+              text: `${fix.rootCause} Verified (${fix.auditScore}/100) code diff is delivered via the FlowAnyway MCP server (${site.installCommand}).`,
             },
           },
         ],
@@ -115,7 +112,7 @@ async function FixContent({ params }: Pick<Props, "params">) {
       <div className="mt-6 grid gap-8 sm:mt-10 xl:grid-cols-[minmax(0,1fr)_336px] xl:gap-10">
         <div className="min-w-0 space-y-8 sm:space-y-10">
           <ErrorBox message={fix.errorMessage} />
-          <RootCause summary={diagnosticTeaser} />
+          <RootCause summary={fix.rootCause} />
           <LockedDiff stats={fix.diffStats} />
         </div>
         <aside className="xl:sticky xl:top-22 xl:self-start">

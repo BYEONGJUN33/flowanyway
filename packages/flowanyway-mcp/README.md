@@ -26,7 +26,7 @@ Add this to your MCP client config (`.mcp.json` / `mcp.json`):
 
 ## Available MCP Tools
 
-1. `search_solutions` (Free): Searches verified root-cause summaries, audit scores, and prices by exact error message and optional framework.
+1. `search_solutions` (Free): Searches verified diagnostic previews, audit scores, and unlock prices by exact error message and optional framework.
 2. `unlock_solution` (`$0.05-$0.50` / starter unlocks): Returns the verified patch diff directly to your agent in 1 turn.
 3. `report_solution_outcome`: Reports `worked: true | false` with remaining error logs so failed fixes restore credits under fair-use checks.
 

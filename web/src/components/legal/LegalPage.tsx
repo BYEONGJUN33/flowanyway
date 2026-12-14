@@ -64,14 +64,21 @@ const LEGAL_CONTENT: Record<
           ],
         },
         {
-          heading: "2. Minimal Data Processed",
+          heading: "2. Minimal Data Processed & IP Handling",
           paragraphs: [
             "We store only your GitHub username, account identifier, email from OAuth, one-way SHA-256 hashes of API keys (never raw keys), redacted error search queries (for catalog quality analytics), and credit ledger records.",
-            "Common secret/token patterns are automatically scrubbed server-side before logging, but you must still avoid sending real secrets or .env credentials in search queries.",
+            "Client IP addresses are used transiently in memory for rate limiting, and a one-way salted hash of your signup IP is stored solely to prevent multi-account free-trial abuse. Raw IP addresses are not stored in search logs. Common secret/token patterns are automatically scrubbed server-side before logging, but you must still avoid sending real secrets or .env credentials in search queries.",
           ],
         },
         {
-          heading: "3. Deletion & Contact",
+          heading: "3. Retention & Third-Party Processors",
+          paragraphs: [
+            "Account profile data is retained while your account remains active and removed upon deletion request. Redacted search telemetry is retained for up to 90 days. Paid transaction records may be retained for up to 5 years where required by tax or accounting law.",
+            "Core infrastructure is processed by third-party service providers: Vercel Inc. (web hosting and API runtime), Supabase Inc. (authentication and PostgreSQL database), Polar Software Inc. (Merchant of Record payments and tax compliance), and Cloudflare Inc. (DNS and support email routing).",
+          ],
+        },
+        {
+          heading: "4. Deletion & Contact",
           paragraphs: [
             `You may revoke API keys anytime in your dashboard or request account deletion by emailing ${site.supportEmail}.`,
           ],
@@ -145,13 +152,21 @@ const LEGAL_CONTENT: Record<
           ],
         },
         {
-          heading: "2. 최소 수집 정보",
+          heading: "2. 최소 수집 정보 및 IP 처리",
           paragraphs: [
-            "GitHub 사용자명·이메일·계정 식별자, 단방향 SHA-256 해시 처리된 API 키(원문 미보관), 비밀키 패턴이 자동 마스킹된 에러 검색어(품질 개선용) 및 크레딧 사용 기록만 처리합니다. 검색어에 개인 비밀키(.env)를 포함하지 마세요.",
+            "GitHub 사용자명·이메일·계정 식별자, 단방향 SHA-256 해시 처리된 API 키(원문 미보관), 비밀키 패턴이 자동 마스킹된 에러 검색어(품질 개선용) 및 크레딧 사용 기록만 처리합니다.",
+            "IP 주소는 요청 속도 제한(Rate Limit)을 위해 메모리에서만 일시 처리되며, 가입 시 다계정 무료 크레딧 악용 방지 목적으로 단방향 해시값만 보관합니다(검색 로그에 원본 IP 미보관). 검색어에 개인 비밀키(.env)를 포함하지 마세요.",
           ],
         },
         {
-          heading: "3. 삭제 요청 및 문의",
+          heading: "3. 보관 기간 및 처리 위탁사",
+          paragraphs: [
+            "계정 정보는 회원 탈퇴 요청 시 지체 없이 파기하며, 마스킹된 검색 로그는 최대 90일간 보관 후 삭제합니다. 유료 결제·환불 기록은 관계 법령(전자상거래법·세법 등)에 따라 최대 5년간 보관될 수 있습니다.",
+            "서비스 운영을 위해 다음 외부 인프라에 처리를 위탁합니다: Vercel Inc.(웹 호스팅 및 API 실행), Supabase Inc.(인증 및 데이터베이스), Polar Software Inc.(결제·세금 대행 MoR), Cloudflare Inc.(DNS 및 고객지원 메일 라우팅).",
+          ],
+        },
+        {
+          heading: "4. 삭제 요청 및 문의",
           paragraphs: [
             `대시보드에서 API 키를 즉시 폐기할 수 있으며, 계정 삭제는 ${site.supportEmail}로 요청하실 수 있습니다.`,
           ],

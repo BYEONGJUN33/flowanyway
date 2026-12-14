@@ -4,11 +4,8 @@ import {
   checkApiRateLimit,
   getClientIp,
 } from "@/lib/api-auth";
-import { getFixes } from "@/lib/data";
-import {
-  buildPublicDiagnosticTeaser,
-  redactSensitiveText,
-} from "@/lib/preview-guard";
+import { getSearchableFixes, type SearchableFix } from "@/lib/data";
+import { redactSensitiveText } from "@/lib/preview-guard";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 
 const CONFIDENCE_UNLOCK_CUTOFF = 0.75;
@@ -16,8 +13,9 @@ const CONFIDENCE_UNLOCK_CUTOFF = 0.75;
 function scoreServerMatch(
   query: string,
   frameworkFilter: string | undefined,
-  fix: Awaited<ReturnType<typeof getFixes>>[number],
+  entry: SearchableFix,
 ): number {
+  const fix = entry.preview;
   if (
     frameworkFilter &&
     !fix.frameworkLabel.toLowerCase().includes(frameworkFilter.toLowerCase()) &&
@@ -31,17 +29,7 @@ function scoreServerMatch(
   if (tokens.length === 0) return 0;
 
   const aliases = fix.searchAliases ?? [];
-  const haystack = [
-    fix.title,
-    fix.errorMessage,
-    ...aliases,
-    fix.frameworkLabel,
-    fix.version,
-    fix.rootCause,
-    ...fix.tags,
-  ]
-    .join(" ")
-    .toLowerCase();
+  const haystack = entry.internalIndexText;
 
   let hits = 0;
   for (const tok of tokens) {
@@ -92,8 +80,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const [fixes, authInfo] = await Promise.all([
-    getFixes(),
+  const [entries, authInfo] = await Promise.all([
+    getSearchableFixes(),
     authenticateBearerApiKey(req).catch(() => null),
   ]);
 
@@ -108,10 +96,10 @@ export async function POST(req: NextRequest) {
     creditBalanceUsd = profile ? Number(profile.credit_balance_usd) : 0;
   }
 
-  const ranked = fixes
-    .map((fix) => ({
-      fix,
-      confidence: scoreServerMatch(errorQuery, body.framework, fix),
+  const ranked = entries
+    .map((entry) => ({
+      fix: entry.preview,
+      confidence: scoreServerMatch(errorQuery, body.framework, entry),
     }))
     .filter((item) => item.confidence >= 0.35)
     .sort((a, b) => b.confidence - a.confidence)
@@ -157,7 +145,7 @@ export async function POST(req: NextRequest) {
       title: fix.title,
       framework: `${fix.frameworkLabel} (${fix.version})`,
       error_signature: fix.errorMessage,
-      diagnostic_summary: buildPublicDiagnosticTeaser(fix),
+      diagnostic_summary: fix.rootCause,
       patch_scope: fix.diffStats,
       verification_score: `${fix.auditScore}/100`,
       ts_compiled: fix.tsCompiled,

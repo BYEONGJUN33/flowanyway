@@ -4,6 +4,11 @@ import { cacheLife } from "next/cache";
 import type { Locale } from "@/i18n/config";
 import { mockPlans } from "./mock-data";
 import {
+  buildPublicDiagnosticTeaser,
+  buildPublicSymptomTitle,
+  compactVersionLabel,
+} from "./preview-guard";
+import {
   createSupabaseAdminClient,
   createSupabaseServerClient,
   getSupabaseEnv,
@@ -123,28 +128,66 @@ function estimateDiffStats(slug: string, tier: RawSupabasePublicRow["tier"]) {
   };
 }
 
-function mapRowToPreview(row: RawSupabasePublicRow): SolutionPreview {
-  return {
-    id: row.id,
-    slug: row.slug,
+export interface SearchableFix {
+  preview: SolutionPreview;
+  /** Server-only full matching haystack (NEVER serialized to client or API responses). */
+  internalIndexText: string;
+}
+
+function mapRowToSearchable(row: RawSupabasePublicRow): SearchableFix {
+  const diffStats = estimateDiffStats(row.slug, row.tier);
+  const tags = (row.tags ?? []).slice(0, 4);
+  const version = compactVersionLabel(row.version_range);
+  const safeTitle = buildPublicSymptomTitle({
     title: row.title,
-    framework: classifyFramework(row.framework),
     frameworkLabel: row.framework,
     version: row.version_range,
-    tags: (row.tags ?? []).slice(0, 4),
+    errorMessage: row.error_signature,
+    tags,
+  });
+  const diagnosticTeaser = buildPublicDiagnosticTeaser({
+    frameworkLabel: row.framework,
+    version: row.version_range,
+    tags,
+    rootCause: row.root_cause_summary,
+    diffStats,
+  });
+
+  const preview: SolutionPreview = {
+    id: row.id,
+    slug: row.slug,
+    title: safeTitle,
+    framework: classifyFramework(row.framework),
+    frameworkLabel: row.framework,
+    version,
+    tags,
     searchAliases: row.search_aliases ?? [],
     errorMessage: row.error_signature,
-    rootCause: row.root_cause_summary,
+    rootCause: diagnosticTeaser,
     auditScore: row.verification?.audit_score ?? 91,
     tsCompiled: row.verification?.syntax_checked ?? true,
     estimatedSavingsUsd: Number(row.estimated_token_savings_usd) || 3.5,
     priceUsd: Number(row.price_usd) || 0.05,
-    diffStats: estimateDiffStats(row.slug, row.tier),
+    diffStats,
     verifiedAt: (row.verification?.audited_at ?? row.created_at).slice(0, 10),
   };
+
+  const internalIndexText = [
+    row.title,
+    row.error_signature,
+    ...(row.search_aliases ?? []),
+    row.framework,
+    row.version_range,
+    row.root_cause_summary,
+    ...tags,
+  ]
+    .join(" ")
+    .toLowerCase();
+
+  return { preview, internalIndexText };
 }
 
-function loadLocalSeedFallback(): SolutionPreview[] {
+function loadLocalSeedFallback(): SearchableFix[] {
   const candidates = [
     path.resolve(process.cwd(), "../data/solutions_public.json"),
     path.resolve(process.cwd(), "data/solutions_public.json"),
@@ -154,36 +197,34 @@ function loadLocalSeedFallback(): SolutionPreview[] {
       const rows = JSON.parse(
         fs.readFileSync(/*turbopackIgnore: true*/ p, "utf8"),
       ) as RawSupabasePublicRow[];
-      return rows.map(mapRowToPreview);
+      return rows.map(mapRowToSearchable);
     }
   }
   return [];
 }
 
 /**
- * Fetches all 105+ verified public fix previews from Supabase (never reads solutions_payload).
- * Falls back cleanly to local verified JSON during offline CI/sandbox builds.
+ * Server-only cached loader using privileged service_role credentials.
+ * `solutions_public` is sealed from direct anon/authenticated PostgREST access.
  */
-export async function getFixes(): Promise<SolutionPreview[]> {
+export async function getSearchableFixes(): Promise<SearchableFix[]> {
   "use cache";
   cacheLife("minutes");
 
-  const { url, anonKey } = getSupabaseEnv();
-  if (url && anonKey) {
+  const { url, serviceKey } = getSupabaseEnv();
+  if (url && serviceKey) {
     try {
-      const headers: Record<string, string> = { apikey: anonKey };
-      if (anonKey.startsWith("eyJ")) {
-        headers.Authorization = `Bearer ${anonKey}`;
-      }
-      const res = await fetch(
-        `${url}/rest/v1/solutions_public?status=in.(active,challenger)&select=id,slug,title,framework,version_range,error_signature,search_aliases,root_cause_summary,tier,price_usd,estimated_token_savings_usd,tags,verification,created_at&order=created_at.asc`,
-        { headers },
-      );
-      if (res.ok) {
-        const rows = (await res.json()) as RawSupabasePublicRow[];
-        if (rows.length > 0) {
-          return rows.map(mapRowToPreview);
-        }
+      const admin = createSupabaseAdminClient();
+      const { data, error } = await admin
+        .from("solutions_public")
+        .select(
+          "id,slug,title,framework,version_range,error_signature,search_aliases,root_cause_summary,tier,price_usd,estimated_token_savings_usd,tags,verification,created_at",
+        )
+        .in("status", ["active", "challenger"])
+        .order("created_at", { ascending: true });
+
+      if (!error && Array.isArray(data) && data.length > 0) {
+        return (data as RawSupabasePublicRow[]).map(mapRowToSearchable);
       }
     } catch {
       // Offline build environment: use verified local seed snapshot
@@ -191,6 +232,15 @@ export async function getFixes(): Promise<SolutionPreview[]> {
   }
 
   return loadLocalSeedFallback();
+}
+
+/**
+ * Public-safe sanitized previews (symptom-only titles, diagnostic-only summaries).
+ * Safe to serialize into RSC HTML, client search catalogs, JSON-LD, and /llms.txt.
+ */
+export async function getFixes(): Promise<SolutionPreview[]> {
+  const entries = await getSearchableFixes();
+  return entries.map((entry) => entry.preview);
 }
 
 export async function getFixBySlug(slug: string): Promise<SolutionPreview | null> {

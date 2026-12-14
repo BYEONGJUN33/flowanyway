@@ -1,4 +1,3 @@
-import { buildPublicDiagnosticTeaser } from "./preview-guard";
 import { site } from "./site";
 import type { SolutionPreview } from "./types";
 
@@ -94,7 +93,7 @@ export function buildLlmsDocument(
           `- Stack: ${item.frameworkLabel} (${item.version}) | Tags: ${item.tags.join(", ")}`,
           `- Verification: ${item.auditScore}/100 | TypeScript Compiled: ${item.tsCompiled} | Price: $${item.priceUsd.toFixed(2)} | Est. Quota Saved: $${item.estimatedSavingsUsd.toFixed(2)}`,
           `- Error Signature: \`${cleanText(item.errorMessage)}\``,
-          `- Diagnostic Scope: ${buildPublicDiagnosticTeaser(item)}`,
+          `- Diagnostic Scope: ${cleanText(item.rootCause)}`,
           `- Agent Retrieval: Unlock exact code diff via MCP (\`${site.installCommand}\`) or \`POST ${site.url}/api/v1/unlock\` with \`solution_id: "${item.slug}"\``,
         );
       }
