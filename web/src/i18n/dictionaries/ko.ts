@@ -354,8 +354,12 @@ export const ko: Dictionary = {
     },
     topUp: {
       title: "크레딧 충전",
+      badge: "1회 결제 · 자동 구독 없음",
+      popular: "인기",
       body: "패치로 해결되지 않은 경우 차감된 크레딧이 잔액으로 복구됩니다.",
-      option: (price, plan, headline) => `${price} 충전, ${plan}, ${headline}`,
+      afterBalance: (current, next) => `충전 후 예상 잔액: ${current} -> ${next}`,
+      cta: (price) => `${price} 크레딧 충전하기`,
+      option: (price, plan, headline) => `${price} (${plan}, ${headline}) 선택`,
       checkout: "Polar 결제",
     },
   },

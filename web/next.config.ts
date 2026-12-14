@@ -11,6 +11,7 @@ const reserved = [
   "llms-full\\.txt",
   "sitemap\\.xml",
   "robots\\.txt",
+  "google[a-z0-9]+\\.html",
   "icon\\.svg",
   "favicon\\.ico",
 ].join("|");

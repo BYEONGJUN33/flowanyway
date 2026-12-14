@@ -368,9 +368,14 @@ export const en = {
     },
     topUp: {
       title: "Top up credits",
+      badge: "One-time · No subscription",
+      popular: "Popular",
       body: "Credits are restored to your balance if a fix fails.",
+      afterBalance: (current: string, next: string) =>
+        `Balance after top-up: ${current} -> ${next}`,
+      cta: (price: string) => `Add ${price} Credits`,
       option: (price: string, plan: string, headline: string) =>
-        `Top up ${price}, ${plan}, ${headline}`,
+        `Select ${price} (${plan}, ${headline})`,
       checkout: "Checkout by Polar",
     },
   },
