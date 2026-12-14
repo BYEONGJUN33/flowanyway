@@ -1,0 +1,25 @@
+{
+  "name": "flowanyway",
+  "version": "0.1.0",
+  "description": "FlowAnyway — Verified bug-fix cache & MCP marketplace for vibe coders and AI agents",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:security": "tsx src/security/scanner.test.ts",
+    "seed:generate": "tsx src/seed-factory/generate.ts",
+    "seed:audit": "tsx src/seed-factory/audit-existing.ts",
+    "seed:bulk": "tsx src/seed-factory/bulk-produce.ts",
+    "mcp:start": "tsx src/mcp/server.ts",
+    "mcp:demo": "tsx src/mcp/demo-client.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

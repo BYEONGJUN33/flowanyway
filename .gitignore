@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment & Secrets (NEVER COMMIT)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*
+!.env.example
+
+# Build & Next.js
+.next/
+out/
+dist/
+build/
+
+# Logs & OS
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
+
+# Local seed cache / raw dumps / local demo ledger
+data/raw/
+data/local_credit_ledger.json
+
+# Paid patch payloads (stored only in Supabase RLS private table - NEVER COMMIT)
+data/solutions_payload.json
+
+# Local agent / internal handoff files
+.claude/
+web/.claude/
+CLAUDE_FABLE_PROMPT.md
+HANDOFF_FOR_CLAUDE.md

@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* --font-hangul is only set on Korean pages (see below); it covers the
+     Hangul that Geist does not have. */
+  --font-sans: var(--font-geist-sans), var(--font-hangul, ui-sans-serif),
+    ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), var(--font-hangul, ui-monospace),
+    ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/*
+ * Design tokens. Depth comes from surface steps and 1px hairlines only:
+ * no shadows, gradients or glows. The accent is reserved for verification
+ * badges, the recommended plan, step numbers, focus rings and links.
+ */
+@theme {
+  --color-canvas: #09090b;
+  --color-surface: #0f0f12;
+  --color-raised: #18181b;
+
+  --color-line: #27272a;
+  --color-line-soft: #1c1c20;
+  --color-line-strong: #3f3f46;
+
+  --color-ink: #fafafa;
+  --color-ink-2: #a1a1aa;
+  --color-ink-3: #8a8a93;
+
+  --color-accent: #6eb6ff;
+  --color-danger: #f87171;
+
+  --animate-enter: enter 500ms cubic-bezier(0.25, 1, 0.5, 1) both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 32%, transparent);
+  }
+
+  /* One line-icon weight across the whole UI. */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Korean typography.
+ *
+ * Hangul uses fonts already on the visitor's device, so English pages carry
+ * no extra font CSS. If a Korean web font is added later, put it at the front
+ * of --font-hangul and load it on Korean pages only.
+ *
+ * Hangul breaks between any two syllables by default, so keep words whole.
+ * Headings are set tight for Latin; Hangul needs more room.
+ * Unlayered on purpose: these have to win over the utility classes.
+ */
+:lang(ko) {
+  --font-hangul: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+    "Noto Sans KR", "Malgun Gothic";
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+:lang(ko):is(h1, h2, h3) {
+  letter-spacing: -0.02em;
+}
+
+h1:lang(ko) {
+  line-height: 1.2;
+}
+
+@keyframes fork-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fork-win-reveal {
+  0% {
+    opacity: 0.28;
+    transform: translateY(6px);
+    filter: saturate(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: saturate(1);
+  }
+}
+
+.animate-fork-step {
+  opacity: 0;
+  animation: fork-step-in 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fork-win {
+  opacity: 0.28;
+  animation: fork-win-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
