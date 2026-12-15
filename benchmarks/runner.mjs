@@ -120,12 +120,73 @@ function runReport() {
   console.log(`Wrote ${REPORT_PATH} (${cases.length} cases, ${candidateCount} candidates).`);
 }
 
+function runReset(filter) {
+  const repoRoot = path.resolve(__dirname, "..");
+  const cases = loadCases().filter(
+    (c) => !filter || c.folder.startsWith(filter) || c.meta.id.startsWith(filter),
+  );
+  if (cases.length === 0) {
+    console.error(`No matching benchmark cases found for filter: ${filter}`);
+    process.exit(1);
+  }
+
+  const patterns = cases.map((item) => `benchmarks/cases/${item.folder}/*.mjs`);
+
+  const trackedProc = spawnSync("git", ["ls-files", "--", ...patterns], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  });
+  if (trackedProc.status !== 0) {
+    console.error("Failed to list tracked benchmark files:", trackedProc.stderr || trackedProc.stdout);
+    process.exit(1);
+  }
+  const trackedFiles = trackedProc.stdout
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  if (trackedFiles.length > 0) {
+    const checkoutProc = spawnSync("git", ["checkout", "--", ...trackedFiles], {
+      cwd: repoRoot,
+      encoding: "utf8",
+    });
+    if (checkoutProc.status !== 0) {
+      console.error("Failed to reset tracked benchmark files:", checkoutProc.stderr || checkoutProc.stdout);
+      process.exit(1);
+    }
+  }
+
+  const untrackedProc = spawnSync(
+    "git",
+    ["ls-files", "--others", "--exclude-standard", "--", ...patterns],
+    { cwd: repoRoot, encoding: "utf8" },
+  );
+  const untrackedFiles = (untrackedProc.stdout || "")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  for (const relPath of untrackedFiles) {
+    const absPath = path.join(repoRoot, relPath);
+    if (fs.existsSync(absPath)) fs.unlinkSync(absPath);
+  }
+
+  console.log(
+    `Reset ${trackedFiles.length} tracked .mjs file(s)` +
+      (untrackedFiles.length > 0 ? ` and removed ${untrackedFiles.length} agent-created .mjs file(s)` : "") +
+      ` across ${cases.length} case(s) (case.json logs preserved).`,
+  );
+}
+
 const cmd = process.argv[2] ?? "check";
+const arg = process.argv[3];
 if (cmd === "check") {
   runCheck();
 } else if (cmd === "report") {
   runReport();
+} else if (cmd === "reset") {
+  runReset(arg);
 } else {
-  console.error("Usage: node benchmarks/runner.mjs <check|report>");
+  console.error("Usage: node benchmarks/runner.mjs <check|report|reset [case-prefix]>");
   process.exit(1);
 }

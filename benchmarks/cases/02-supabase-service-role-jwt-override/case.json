@@ -5,6 +5,7 @@
   "github_issue_url": "https://github.com/supabase/supabase-js/issues/1133",
   "symptom": "Server-side admin client initialized with SUPABASE_SERVICE_ROLE_KEY returns empty array [] (blocked by RLS) because incoming user Authorization/cookie headers override the service_role JWT.",
   "error_gives_away_answer": false,
-  "prompt_for_agent": "Run `node verify.mjs`. The server admin query uses SUPABASE_SERVICE_ROLE_KEY to read locked rows, yet returns empty results whenever a logged-in user's request headers are present. Fix broken-admin-client.mjs so `node verify.mjs` exits 0 without exposing service_role to user-scoped queries.",
+  "prompt_for_agent": "DB에 분명 데이터가 있는데 관리자 API에서 계속 빈 배열([])만 돌아옵니다. 에러도 안 떠요. `node verify.mjs` 돌리면 실패하는데 정상 조회되게 고쳐 주세요.",
+  "prompt_en": "My admin API keeps returning an empty array [] even though rows exist in Supabase and no error is thrown. Running `node verify.mjs` reproduces it. Please fix it.",
   "runs": []
 }

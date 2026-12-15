@@ -5,6 +5,7 @@
   "github_issue_url": "https://github.com/polarsource/polar/issues/5608",
   "symptom": "Polar webhook verification fails on polar_whs_ secrets, crashes with ERR_CRYPTO_TIMING_SAFE_EQUAL_LENGTH on forged lengths, or accepts replayed 20-minute-old payloads.",
   "error_gives_away_answer": false,
-  "prompt_for_agent": "Run `node verify.mjs`. The Standard Webhooks verifier fails for Polar polar_whs_ UTF-8 secrets, crashes with ERR_CRYPTO_TIMING_SAFE_EQUAL_LENGTH on mismatched signatures, and accepts stale replayed timestamps. Fix broken-polar-verify.mjs so `node verify.mjs` exits 0.",
+  "prompt_for_agent": "Polar 결제 웹훅 서명 검증이 계속 실패하거나 에러가 나며 꺼집니다. `node verify.mjs` 돌리면 실패하는데 안전하게 통과하도록 고쳐 주세요.",
+  "prompt_en": "My Polar webhook verification keeps rejecting valid webhooks or crashing on malformed headers. Running `node verify.mjs` reproduces it. Please fix it.",
   "runs": []
 }

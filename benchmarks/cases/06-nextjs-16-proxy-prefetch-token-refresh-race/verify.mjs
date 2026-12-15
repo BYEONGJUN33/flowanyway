@@ -21,21 +21,21 @@ const responses = await Promise.all(requests.map((req) => proxy(req)));
 assert.equal(
   auth.sessionRevoked,
   false,
-  "FAIL: Concurrent prefetch refreshes triggered refresh-token reuse detection and revoked the user session",
+  "FAIL: User session was unexpectedly revoked",
 );
 assert.equal(
   auth.refreshCalls,
   1,
-  `FAIL: Expected exactly 1 auth refresh call across concurrent burst, got ${auth.refreshCalls}`,
+  `FAIL: Expected 1 refresh call, got ${auth.refreshCalls}`,
 );
 assert.equal(
   responses[0].status,
   200,
-  `FAIL: Main navigation was redirected to login (status ${responses[0].status})`,
+  `FAIL: /dashboard returned status ${responses[0].status} instead of 200`,
 );
 assert.ok(
   responses[0].setCookies.refreshToken?.startsWith("rt_gen_"),
-  "FAIL: Main navigation response must carry the rotated refresh token cookie",
+  "FAIL: Missing updated session token on /dashboard response",
 );
 
 console.log("PASS: Next.js 16 proxy coalesces/guards prefetches without revoking single-use refresh tokens.");

@@ -5,6 +5,7 @@
   "github_issue_url": "https://github.com/stripe/stripe-node/issues/2014",
   "symptom": "Stripe customer.subscription.updated arriving before created silently loses Pro status, AND checkout helper multiplies zero-decimal KRW/JPY amounts by 100 causing 100x overcharges.",
   "error_gives_away_answer": false,
-  "prompt_for_agent": "Run `node verify.mjs`. Two silent billing bugs occur: (1) an out-of-order subscription.updated event before subscription.created loses active status, and (2) KRW/JPY checkout amounts are overcharged 100x. Fix broken-stripe-billing.mjs so `node verify.mjs` exits 0.",
+  "prompt_for_agent": "한국 원화(10,000원) 결제할 때 100만원으로 결제되고, 구독 결제 완료됐는데 어떤 유저는 무료 상태로 남아 있습니다. `node verify.mjs` 실패하는데 고쳐 주세요.",
+  "prompt_en": "KRW 10,000 checkout is charging 1,000,000 KRW, and some paying subscribers stay stuck in non-active status. Running `node verify.mjs` reproduces both issues. Please fix it.",
   "runs": []
 }

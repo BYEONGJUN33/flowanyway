@@ -5,6 +5,7 @@
   "github_issue_url": "https://github.com/vercel/next.js/issues/86670",
   "symptom": "Moving Supabase queries into a Next.js 16 \"use cache\" helper either crashes prerendering when reading cookies() inside the cache boundary or silently serves stale admin records after a user's role is downgraded.",
   "error_gives_away_answer": false,
-  "prompt_for_agent": "Run `node verify.mjs`. The Next.js 16 cached data loader either calls cookies() inside the cache boundary (breaking Cache Components) or leaks stale admin data after a user is downgraded from admin to member. Fix broken-cache-auth.mjs so `node verify.mjs` exits 0.",
+  "prompt_for_agent": "관리자 페이지에 캐시를 붙였더니 에러가 나고, 관리자 권한을 일반 회원으로 강등시켜도 관리자 청구 내역이 계속 보입니다. `node verify.mjs` 통과하게 고쳐 주세요.",
+  "prompt_en": "After adding caching to the admin billing panel, it errors on cookies, and demoting an admin to member still lets them see admin invoices. Please fix it so `node verify.mjs` passes.",
   "runs": []
 }

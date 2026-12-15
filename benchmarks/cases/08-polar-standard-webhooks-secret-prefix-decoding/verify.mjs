@@ -33,7 +33,7 @@ assert.equal(
     nowSeconds: now,
   }),
   true,
-  "FAIL: Valid polar_whs_ UTF-8 signature (multi-sig header) was rejected",
+  "FAIL: Valid webhook #1 was rejected (returned false)",
 );
 
 // 2. Valid whsec_ base64 secret
@@ -46,7 +46,7 @@ assert.equal(
     nowSeconds: now,
   }),
   true,
-  "FAIL: Valid whsec_ base64 signature was rejected",
+  "FAIL: Valid webhook #2 was rejected (returned false)",
 );
 
 // 3. Replayed webhook from 20 minutes ago must be rejected
@@ -59,10 +59,10 @@ assert.equal(
     nowSeconds: now,
   }),
   false,
-  "FAIL: Stale 20-minute-old replayed webhook was accepted",
+  "FAIL: Expired webhook #3 was accepted (expected false)",
 );
 
-// 4. Short malformed signature must return false (NEVER throw ERR_CRYPTO_TIMING_SAFE_EQUAL_LENGTH!)
+// 4. Short malformed signature must return false
 let threw = false;
 let malformedResult = true;
 try {
@@ -75,7 +75,7 @@ try {
 } catch {
   threw = true;
 }
-assert.equal(threw, false, "FAIL: Short signature threw ERR_CRYPTO_TIMING_SAFE_EQUAL_LENGTH");
-assert.equal(malformedResult, false, "FAIL: Short signature must return false");
+assert.equal(threw, false, "FAIL: Malformed webhook #4 crashed instead of returning false");
+assert.equal(malformedResult, false, "FAIL: Malformed webhook #4 returned true");
 
 console.log("PASS: Polar Standard Webhooks verifier handles polar_whs_, whsec_, multi-sig, replay, and length safety.");

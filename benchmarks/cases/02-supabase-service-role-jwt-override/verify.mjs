@@ -20,14 +20,14 @@ const result = simulatePostgrestRlsQuery(cfg, secretRows);
 assert.equal(
   result.data.length,
   1,
-  "FAIL: service_role client was silently downgraded by user JWT/Cookie headers and returned []",
+  "FAIL: Admin query returned empty array [] (expected 1 row)",
 );
-assert.equal(cfg.persistSession, false, "FAIL: server admin client must disable persistSession");
-assert.equal(cfg.autoRefreshToken, false, "FAIL: server admin client must disable autoRefreshToken");
+assert.equal(cfg.persistSession, false, "FAIL: Expected server admin session config to pass");
+assert.equal(cfg.autoRefreshToken, false, "FAIL: Expected server admin refresh config to pass");
 assert.equal(
   cfg.headers["x-request-id"],
   "req_123",
-  "FAIL: non-auth tracing headers should still be preserved",
+  "FAIL: Missing x-request-id header",
 );
 
 console.log("PASS: service_role admin client ignores user JWT/cookie overrides.");

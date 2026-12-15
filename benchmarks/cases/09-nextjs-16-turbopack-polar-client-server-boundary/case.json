@@ -5,6 +5,7 @@
   "github_issue_url": "https://github.com/polarsource/polar/issues/8251",
   "symptom": "Client Component importing a checkout helper from a mixed barrel module pulls node:async_hooks and node:crypto into the browser bundle, crashing Next.js 16 Turbopack builds.",
   "error_gives_away_answer": false,
-  "prompt_for_agent": "Run `node verify.mjs`. The client-side module graph imports `formatPlanLabel` from `sdk-barrel.mjs`, which statically pulls in `node:async_hooks` and `node:crypto` and fails the Turbopack browser-bundle boundary check. Split the client/server exports cleanly without breaking server checkout signing so `node verify.mjs` exits 0.",
+  "prompt_for_agent": "결제 버튼 UI 쪽에서 요금 이름 포맷 함수 하나 가져다 썼는데 Next.js 빌드 시 브라우저 번들 에러가 납니다. `node verify.mjs` 통과하게 고쳐 주세요.",
+  "prompt_en": "Importing a small plan label helper in my client component breaks the Next.js build with a browser bundle error. Running `node verify.mjs` reproduces it. Please fix it.",
   "runs": []
 }

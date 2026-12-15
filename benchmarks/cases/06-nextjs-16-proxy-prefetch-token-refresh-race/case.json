@@ -5,6 +5,7 @@
   "github_issue_url": "https://github.com/vercel/next.js/issues/99615",
   "symptom": "In Next.js 16 proxy.ts, parallel <Link> RSC prefetch requests trigger concurrent refreshes on the same single-use Supabase refresh token, revoking the token family and logging the user out.",
   "error_gives_away_answer": false,
-  "prompt_for_agent": "Run `node verify.mjs`. Parallel Next.js 16 RSC prefetch requests hit proxy.ts with an expired access token and the same single-use Supabase refresh token, causing the auth server to detect token reuse and revoke the entire session. Fix broken-proxy-refresh.mjs so `node verify.mjs` exits 0.",
+  "prompt_for_agent": "로그인하고 대시보드에서 메뉴 링크 몇 개 돌아다니다 보면 갑자기 로그아웃돼서 로그인 페이지로 튕깁니다. `node verify.mjs` 실행하면 실패하는데 고쳐 주세요.",
+  "prompt_en": "After signing in, clicking around navigation links randomly kicks me back to /login. Running `node verify.mjs` reproduces it. Please fix it.",
   "runs": []
 }

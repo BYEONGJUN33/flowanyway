@@ -5,6 +5,7 @@
   "github_issue_url": "https://github.com/supabase/ssr/issues/36",
   "symptom": "Refreshed Supabase auth cookies set on NextResponse.next() are silently lost when middleware returns NextResponse.redirect(), causing login loops with zero compiler errors.",
   "error_gives_away_answer": false,
-  "prompt_for_agent": "Run `node verify.mjs`. The middleware refreshes auth session cookies and then redirects unauthenticated/onboarding users, but refreshed Set-Cookie headers disappear on the 307 redirect response. Fix broken-middleware.mjs so `node verify.mjs` exits 0.",
+  "prompt_for_agent": "로그인 후 온보딩 페이지로 이동할 때마다 인증이 풀려서 다시 로그인하라고 뜹니다. `node verify.mjs` 실행하면 실패하는데, 원인 찾아서 통과하게 고쳐 주세요.",
+  "prompt_en": "Every time a signed-in user gets redirected to /onboarding, their login session disappears. Running `node verify.mjs` reproduces it. Please fix it so `node verify.mjs` passes.",
   "runs": []
 }

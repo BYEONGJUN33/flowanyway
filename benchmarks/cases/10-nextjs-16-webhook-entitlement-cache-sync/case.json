@@ -5,6 +5,7 @@
   "github_issue_url": "https://github.com/vercel/next.js/issues/86760",
   "symptom": "After a Polar/Stripe order.paid webhook updates Supabase credit balance, the user returns to /dashboard and sees stale $0 balance because the webhook invalidated the wrong cache tag or omitted user-scoped revalidation.",
   "error_gives_away_answer": false,
-  "prompt_for_agent": "Run `node verify.mjs`. After an order.paid webhook credits $5.00 in the DB, User A's cached /dashboard still returns $0.00 while User B's unrelated cache entry should remain warm. Fix broken-webhook-cache-sync.mjs so `node verify.mjs` exits 0.",
+  "prompt_for_agent": "결제가 완료돼서 DB 잔액은 올랐는데 대시보드에 돌아오면 계속 $0으로 보입니다. 그렇다고 전체 유저 캐시를 다 날리긴 싫어요. `node verify.mjs` 통과하게 고쳐 주세요.",
+  "prompt_en": "After payment succeeds and updates the DB, the user returns to /dashboard and still sees $0. We shouldn't wipe every other user's cache either. Please fix it so `node verify.mjs` passes.",
   "runs": []
 }

@@ -5,6 +5,7 @@
   "github_issue_url": "https://github.com/polarsource/polar/issues/5608",
   "symptom": "Concurrent Polar order.paid webhook retries double-credit user balance due to SELECT-then-INSERT race, and order.refunded clawbacks after partial spend either crash on negative balance constraint or double-deduct.",
   "error_gives_away_answer": false,
-  "prompt_for_agent": "Run `node verify.mjs`. Concurrent identical order.paid retries double-credit the user's balance, and an order.refunded event after partial spend violates the non-negative balance check or double-deducts on retry. Fix broken-webhook-ledger.mjs so `node verify.mjs` exits 0.",
+  "prompt_for_agent": "결제 웹훅이 가끔 $5가 아니라 $10로 두 번 충전되고, 크레딧 일부 쓴 뒤 환불 들어오면 서버가 터집니다. `node verify.mjs` 실행하면 재현되는데 고쳐 주세요.",
+  "prompt_en": "Sometimes a $5 payment webhook credits $10 twice, and refunding after partial usage crashes with a DB error. Running `node verify.mjs` reproduces it. Please fix it.",
   "runs": []
 }

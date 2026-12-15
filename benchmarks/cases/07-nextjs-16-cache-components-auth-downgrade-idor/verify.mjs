@@ -20,12 +20,12 @@ const afterDowngrade = await renderAdminBillingPanel(rt, { cookieUserId: "user_1
 assert.equal(
   afterDowngrade.allowed,
   false,
-  "FAIL: Downgraded user still received cached admin access (IDOR / stale cache leak)",
+  "FAIL: Member user still got allowed=true on admin panel",
 );
 assert.equal(
   afterDowngrade.invoices.length,
   0,
-  "FAIL: Downgraded user still received secret admin invoices",
+  "FAIL: Member user still saw admin invoices",
 );
 
 console.log("PASS: Auth stays outside useCache boundary and role downgrade revokes access immediately.");

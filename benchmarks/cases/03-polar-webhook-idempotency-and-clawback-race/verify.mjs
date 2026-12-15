@@ -23,7 +23,7 @@ await Promise.all([
 assert.equal(
   db.balance,
   5.0,
-  `FAIL: Concurrent duplicate order.paid double-credited balance (got ${db.balance}, expected 5.0)`,
+  `FAIL: Expected balance 5.0 after $5 payment, got ${db.balance}`,
 );
 
 // Simulate user spending $3.00 of the $5.00 credit (remaining: $2.00)
@@ -46,7 +46,7 @@ await Promise.all([
 assert.equal(
   db.balance,
   0,
-  `FAIL: Refund clawback after partial spend must clamp to 0 (got ${db.balance})`,
+  `FAIL: Expected balance 0 after refund, got ${db.balance}`,
 );
 
 console.log("PASS: Concurrent order.paid and order.refunded are atomic and idempotent.");

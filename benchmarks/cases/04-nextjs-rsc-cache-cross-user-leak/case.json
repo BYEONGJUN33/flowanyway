@@ -5,6 +5,7 @@
   "github_issue_url": "https://github.com/vercel/next.js/issues/86760",
   "symptom": "Concurrent Next.js server requests share module-level currentUser state and a cache key missing userId, silently leaking User A's private billing data to User B with zero errors.",
   "error_gives_away_answer": false,
-  "prompt_for_agent": "Run `node verify.mjs`. Concurrent server requests for User A and User B return each other's private dashboard orders with no thrown error. Fix broken-user-cache.mjs so `node verify.mjs` exits 0 while preserving per-user caching.",
+  "prompt_for_agent": "사용자 두 명이 동시에 대시보드에 들어가면 다른 사람 주문 내역이 섞여서 보입니다. `node verify.mjs`로 재현되는데 본인 것만 보이게 고쳐 주세요.",
+  "prompt_en": "When two users open their dashboard around the same time, one user sees the other user's private orders. Running `node verify.mjs` reproduces it. Please fix it.",
   "runs": []
 }

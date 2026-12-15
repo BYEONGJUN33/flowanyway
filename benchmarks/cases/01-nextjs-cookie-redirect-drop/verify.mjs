@@ -11,12 +11,12 @@ assert.equal(res.location, "/onboarding", "Expected Location: /onboarding");
 assert.equal(
   res.cookies.get("sb-access-token"),
   "refreshed_jwt_token_v2",
-  "FAIL: Refreshed sb-access-token cookie was silently dropped on redirect",
+  "FAIL: User session token missing after /onboarding redirect (got undefined)",
 );
 assert.equal(
   res.cookies.get("sb-refresh-token"),
   "refreshed_rt_v2",
-  "FAIL: Refreshed sb-refresh-token cookie was silently dropped on redirect",
+  "FAIL: User refresh token missing after /onboarding redirect (got undefined)",
 );
 
 console.log("PASS: Redirect preserves all refreshed auth cookies.");

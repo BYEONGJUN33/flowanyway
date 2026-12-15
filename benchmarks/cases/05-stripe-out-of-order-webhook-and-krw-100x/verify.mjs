@@ -4,7 +4,7 @@ import {
   toStripeUnitAmount,
 } from "./broken-stripe-billing.mjs";
 
-// Check 1: Zero-decimal currencies must NOT be multiplied by 100
+// Check 1: Currency unit amount conversion
 assert.equal(
   toStripeUnitAmount(10000, "krw"),
   10000,

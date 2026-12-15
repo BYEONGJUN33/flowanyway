@@ -16,7 +16,12 @@ AI 코딩 에이전트가 최신 GitHub 조합 버그(Next.js + Supabase + Polar
 # 1. 모든 케이스가 "초기 깨진 상태"에서 실제로 실패(FAIL)하는지 자동 점검
 npm run bench:check
 
-# 2. 기록된 실행 결과(case.json의 runs)를 모아 공개용 마크다운 리포트(benchmarks/REPORT.md) 자동 생성
+# 2. 1회차 테스트 후 수정된 .mjs 파일만 원래 깨진 상태로 초기화 (case.json 기록 유지)
+npm run bench:reset
+# 특정 케이스만 초기화할 때 (예: 01번만)
+npm run bench:reset -- 01
+
+# 3. 기록된 실행 결과(case.json의 runs)를 모아 공개용 마크다운 리포트(benchmarks/REPORT.md) 자동 생성
 npm run bench:report
 ```
 
