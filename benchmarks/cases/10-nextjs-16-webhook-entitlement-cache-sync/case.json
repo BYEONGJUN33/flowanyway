@@ -1,0 +1,10 @@
+{
+  "id": "10-nextjs-16-webhook-entitlement-cache-sync",
+  "stack": "Next.js 16 + Polar/Stripe Webhook + Supabase",
+  "source": "fresh_github_issue_2026",
+  "github_issue_url": "https://github.com/vercel/next.js/issues/86760",
+  "symptom": "After a Polar/Stripe order.paid webhook updates Supabase credit balance, the user returns to /dashboard and sees stale $0 balance because the webhook invalidated the wrong cache tag or omitted user-scoped revalidation.",
+  "error_gives_away_answer": false,
+  "prompt_for_agent": "Run `node verify.mjs`. After an order.paid webhook credits $5.00 in the DB, User A's cached /dashboard still returns $0.00 while User B's unrelated cache entry should remain warm. Fix broken-webhook-cache-sync.mjs so `node verify.mjs` exits 0.",
+  "runs": []
+}

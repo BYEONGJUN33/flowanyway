@@ -1,0 +1,10 @@
+{
+  "id": "03-polar-webhook-idempotency-and-clawback-race",
+  "stack": "Polar + Next.js + PostgreSQL",
+  "source": "existing_catalog",
+  "github_issue_url": "https://github.com/polarsource/polar/issues/5608",
+  "symptom": "Concurrent Polar order.paid webhook retries double-credit user balance due to SELECT-then-INSERT race, and order.refunded clawbacks after partial spend either crash on negative balance constraint or double-deduct.",
+  "error_gives_away_answer": false,
+  "prompt_for_agent": "Run `node verify.mjs`. Concurrent identical order.paid retries double-credit the user's balance, and an order.refunded event after partial spend violates the non-negative balance check or double-deducts on retry. Fix broken-webhook-ledger.mjs so `node verify.mjs` exits 0.",
+  "runs": []
+}

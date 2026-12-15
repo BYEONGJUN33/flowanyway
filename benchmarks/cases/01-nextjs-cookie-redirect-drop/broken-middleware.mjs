@@ -1,8 +1,3 @@
-/**
- * Minimal reproducible simulation of the Next.js + Supabase SSR middleware bug:
- * Cookies are written onto `response` (NextResponse.next()), then a fresh
- * redirect Response is returned without copying the mutated cookies.
- */
 export function runAuthMiddleware({ hasRefreshedTokens, needsOnboarding }) {
   const nextCookies = new Map();
 
@@ -12,7 +7,6 @@ export function runAuthMiddleware({ hasRefreshedTokens, needsOnboarding }) {
   }
 
   if (needsOnboarding) {
-    // BUG: returns a brand-new redirect response, silently dropping nextCookies!
     return {
       status: 307,
       location: "/onboarding",
