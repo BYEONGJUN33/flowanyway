@@ -6,6 +6,7 @@ import {
   formatPercent,
   formatUsd,
 } from "@/lib/format";
+import { site } from "@/lib/site";
 import type { PricingPlan, UserDashboardMock } from "@/lib/types";
 import { TopUpSelector } from "./TopUpSelector";
 
@@ -33,7 +34,9 @@ export async function BalancePanel({
   ];
 
   const showTrialSummary =
-    data.creditBalanceUsd < 0.05 && (data.resolvedFixesCount ?? 0) > 0;
+    !site.betaFreeMode &&
+    data.creditBalanceUsd < 0.05 &&
+    (data.resolvedFixesCount ?? 0) > 0;
 
   return (
     <div className="space-y-4">
@@ -56,25 +59,48 @@ export async function BalancePanel({
         <dl className="p-5 whitespace-nowrap sm:p-6 sm:min-w-56">
           <dt className="text-sm text-ink-2">{t.stats.credits}</dt>
           <dd className="mt-3 font-mono text-4xl tracking-[-0.04em] tabular-nums sm:text-5xl">
-            {formatUsd(data.creditBalanceUsd)}
+            {site.betaFreeMode
+              ? t.topUp.betaBalanceValue
+              : formatUsd(data.creditBalanceUsd)}
           </dd>
           <dd className="mt-3 text-sm text-ink-3">
-            {t.stats.creditsDetail(data.planName, data.unlocksLeft)}
+            {site.betaFreeMode
+              ? t.topUp.betaBalanceDetail
+              : t.stats.creditsDetail(data.planName, data.unlocksLeft)}
           </dd>
         </dl>
 
         <div className="border-t border-line p-5 sm:border-t-0 sm:border-l sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-medium">{t.topUp.title}</h3>
-            <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 text-[11px] text-ink-3">
-              {t.topUp.badge}
-            </span>
-          </div>
-          <TopUpSelector
-            plans={paid}
-            currentBalanceUsd={data.creditBalanceUsd}
-            locale={locale}
-          />
+          {site.betaFreeMode ? (
+            <div className="flex h-full flex-col justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-medium">{t.topUp.betaPausedTitle}</h3>
+                <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
+                  {t.topUp.betaPausedBadge}
+                </span>
+              </div>
+              <p className="whitespace-pre-line text-sm leading-6 text-pretty text-ink-2">
+                {t.topUp.betaPausedBody}
+              </p>
+              <p className="text-xs leading-5 text-ink-3">
+                {t.topUp.body}
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-medium">{t.topUp.title}</h3>
+                <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 text-[11px] text-ink-3">
+                  {t.topUp.badge}
+                </span>
+              </div>
+              <TopUpSelector
+                plans={paid}
+                currentBalanceUsd={data.creditBalanceUsd}
+                locale={locale}
+              />
+            </>
+          )}
         </div>
       </Card>
 

@@ -9,7 +9,7 @@ const API_KEY = (process.env.FLOWANYWAY_API_KEY ?? "").trim();
 function authHeaders(): Record<string, string> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    "User-Agent": "flowanyway-mcp/0.1.2",
+    "User-Agent": "flowanyway-mcp/0.1.3",
   };
   if (API_KEY) {
     headers.Authorization = `Bearer ${API_KEY}`;
@@ -19,7 +19,7 @@ function authHeaders(): Record<string, string> {
 
 const server = new McpServer({
   name: "flowanyway",
-  version: "0.1.2",
+  version: "0.1.3",
 });
 
 server.tool(
@@ -57,7 +57,7 @@ server.tool(
 
 server.tool(
   "unlock_solution",
-  "Unlock the compiler-tested, multi-stage verified code diff for a high-confidence matched solution_id. Deducts $0.05-$0.50 (starter unlocks included on new accounts; credit restored if report_solution_outcome reports worked=false).",
+  "Unlock the compiler-tested, verified code diff for a high-confidence matched solution_id. Free ($0) during Public Beta with a GitHub API key; call report_solution_outcome after testing.",
   {
     solution_id: z.string().describe("The solution_id returned by search_solutions"),
   },

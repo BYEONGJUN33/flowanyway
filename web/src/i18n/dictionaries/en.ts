@@ -100,7 +100,7 @@ export const en = {
 
   hero: {
     eyebrow: (count: number) =>
-      `${count} verified fixes · MCP & HTTP 402 ready`,
+      `Public Beta · Free · ${count} verified fixes via MCP`,
     /** Rendered as one heading; `highlight` is dimmed. */
     title: {
       before: "Fix known bugs in 1 turn, ",
@@ -159,7 +159,8 @@ export const en = {
   fixes: {
     title: "Verified fixes, free to preview",
     description:
-      "Search by error message. The error, the root cause and the audit score are free.\nYou only pay to unlock the diff.",
+      "Search by error message. Free to search and unlock during Public Beta.\nSign in with GitHub to connect your coding agent via MCP.",
+    betaFreeTag: "Free Beta",
     searchLabel: "Search fixes by error message",
     placeholder: "Paste an error message",
     filterLabel: "Filter by framework",
@@ -186,12 +187,12 @@ export const en = {
         body: "Your agent sends the error message through MCP and gets matching fixes with their audit scores.\nSearching costs nothing.",
       },
       {
-        title: "Auto-unlocks verified diff ($0.05)",
+        title: "Auto-unlocks verified diff ($0 in Beta)",
         body: "If a fix matches, the agent unlocks the diff and applies it.\nYou keep coding instead of reading stack traces.",
       },
       {
-        title: "Worked = saved $4+ / Failed = credit restored",
-        body: "A fix that clears the error saves the tokens you would have spent debugging.\nOne that fails restores the credit to your balance.",
+        title: "Report outcome to improve accuracy",
+        body: "A fix that clears the error saves debugging loops.\nReporting worked: true or false helps us remove stale patches and keep quality high.",
       },
     ],
     visual: {
@@ -208,7 +209,12 @@ export const en = {
   pricing: {
     title: "Pricing",
     description:
-      "Start free. Top up when you want to keep saving AI quota.\nCredits are restored if a fix fails.",
+      "FlowAnyway is 100% free during Public Beta.\nSign in with GitHub to get an API key with no credit card required.",
+    betaBadge: "Public Beta · Free",
+    betaBannerTitle: "Public Beta is 100% free ($0 per unlock)",
+    betaBannerBody:
+      "Paid credit packs are paused while we collect real-world usage and benchmark accuracy.\nSign in with GitHub to connect your coding agent immediately with no card required.",
+    comingSoon: "Available after Beta",
     more: "Pricing details",
     plansLabel: "Plans",
     billingTitle: "How billing works",
@@ -269,7 +275,7 @@ export const en = {
     steps: [
       {
         title: "Get your API key",
-        body: "Sign in with GitHub and copy the key from your dashboard.\nThe free trial includes 5 unlocks and needs no card.",
+        body: "Sign in with GitHub and copy the key from your dashboard.\nAll unlocks are free ($0) during Public Beta with no card required.",
       },
       {
         title: "Add the MCP server",
@@ -283,17 +289,17 @@ export const en = {
     openDashboard: "Open dashboard",
     agentTitle: "What your agent does",
     agentLead:
-      "Three things happen through MCP.\nOnly the second one costs credits.",
+      "Three things happen through MCP.\nAll three are free ($0) during Public Beta.",
     actions: [
       {
         name: "Search",
         cost: "Free",
-        body: "Sends the error message and gets the matching fixes back: the error, the root cause, the audit score and the price.",
+        body: "Sends the error message and gets the matching fixes back: the error, diagnostic scope, audit score and availability.",
       },
       {
         name: "Unlock",
-        cost: "Paid per fix",
-        body: "Receives the verified diff and applies it to your code.\nThe price of the fix is taken from your credits.",
+        cost: "Free in Beta",
+        body: "Receives the verified diff and applies it to your code.\nUnlocks cost $0 during Public Beta.",
       },
       {
         name: "Credit Restore",
@@ -318,6 +324,7 @@ export const en = {
       "Verified patch payloads are delivered directly to your AI coding agent via MCP or HTTP API.",
     unlockTitle: "Apply Fix via MCP",
     priceLine: (price: string) => `${price} · Free with 5-unlock trial`,
+    betaFreeLine: "$0 · Free during Public Beta (no card required)",
     includes: (score: number) => [
       `Multi-stage verified patch (${score}/100)`,
       "TypeScript compiler syntax-verified",
@@ -377,6 +384,12 @@ export const en = {
       option: (price: string, plan: string, headline: string) =>
         `Select ${price} (${plan}, ${headline})`,
       checkout: "Checkout by Polar",
+      betaBalanceValue: "Free Beta",
+      betaBalanceDetail: "Unlimited beta unlocks · No card required",
+      betaPausedTitle: "Billing",
+      betaPausedBadge: "Paused in Public Beta",
+      betaPausedBody:
+        "All verified patches are 100% free ($0) while FlowAnyway is in Public Beta.\nCredit pack billing will open after beta benchmarks and validation finish.",
     },
   },
 

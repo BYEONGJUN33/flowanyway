@@ -6,6 +6,7 @@ import {
 } from "@/lib/api-auth";
 import { getSearchableFixes, type SearchableFix } from "@/lib/data";
 import { redactSensitiveText } from "@/lib/preview-guard";
+import { isBetaFreeMode } from "@/lib/site";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 
 const CONFIDENCE_UNLOCK_CUTOFF = 0.75;
@@ -127,7 +128,10 @@ export async function POST(req: NextRequest) {
     // Non-blocking: never fail or stall agent search if telemetry table is unavailable
   }
 
+  const betaFree = isBetaFreeMode();
+
   return NextResponse.json({
+    beta_free_mode: betaFree,
     matches_count: ranked.length,
     match_status: hasHighConfidenceMatch
       ? "exact_match_available"
@@ -149,7 +153,8 @@ export async function POST(req: NextRequest) {
       patch_scope: fix.diffStats,
       verification_score: `${fix.auditScore}/100`,
       ts_compiled: fix.tsCompiled,
-      price_usd: fix.priceUsd,
+      price_usd: betaFree ? 0 : fix.priceUsd,
+      catalog_price_usd: fix.priceUsd,
       estimated_token_savings_usd: fix.estimatedSavingsUsd,
       preview_url: `https://flowanyway.com/fixes/${fix.slug}`,
     })),

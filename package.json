@@ -11,6 +11,8 @@
     "seed:bulk": "tsx src/seed-factory/bulk-produce.ts",
     "mcp:start": "tsx src/mcp/server.ts",
     "mcp:demo": "tsx src/mcp/demo-client.ts",
+    "bench:check": "node benchmarks/runner.mjs check",
+    "bench:report": "node benchmarks/runner.mjs report",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

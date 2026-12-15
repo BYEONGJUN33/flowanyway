@@ -1,6 +1,6 @@
 {
   "name": "flowanyway-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Verified bug-fix cache MCP server for AI coding agents (Claude Code, Cursor, Windsurf, Antigravity)",
   "type": "module",
   "bin": {

@@ -97,7 +97,7 @@ export const ko: Dictionary = {
   },
 
   hero: {
-    eyebrow: (count) => `교차 검증 패치 ${count}개 · MCP & HTTP 402 지원`,
+    eyebrow: (count) => `공개 베타 전면 무료 · 교차 검증 패치 ${count}개 (MCP 지원)`,
     title: {
       before: "알려진 에러, 10번 헤매지 말고 ",
       highlight: "1턴에 끝내세요.",
@@ -150,7 +150,8 @@ export const ko: Dictionary = {
   fixes: {
     title: "검증된 픽스, 미리보기는 무료",
     description:
-      "에러 메시지로 검색하세요.\n에러 내용, 원인, 검증 점수는 무료로 볼 수 있고, 수정 코드를 잠금 해제할 때만 비용을 냅니다.",
+      "에러 메시지로 검색하세요. 공개 베타 기간에는 검색과 잠금 해제가 모두 무료입니다.\nGitHub 로그인 후 내 코딩 에이전트에 바로 연결해 보세요.",
+    betaFreeTag: "베타 무료",
     searchLabel: "에러 메시지로 픽스 검색",
     placeholder: "에러 메시지를 붙여넣으세요",
     filterLabel: "프레임워크로 필터",
@@ -177,12 +178,12 @@ export const ko: Dictionary = {
         body: "에이전트가 MCP로 에러 메시지를 보내고, 일치하는 픽스와 검증 점수를 받습니다.\n검색은 무료입니다.",
       },
       {
-        title: "검증된 수정 코드를 자동 잠금 해제 ($0.05)",
+        title: "검증된 수정 코드를 자동 잠금 해제 (베타 무료)",
         body: "맞는 픽스가 있으면 에이전트가 수정 코드를 잠금 해제해 바로 적용합니다.\n스택 트레이스를 읽는 대신 코딩을 계속하면 됩니다.",
       },
       {
-        title: "성공하면 $4 이상 절약 / 실패하면 크레딧 복구",
-        body: "에러가 해결되면 디버깅에 썼을 토큰을 아낍니다.\n해결되지 않으면 차감된 크레딧이 잔액으로 복구됩니다.",
+        title: "결과 보고로 품질 자동 개선",
+        body: "에러가 해결되면 반복 디버깅 시간과 한도를 아낍니다.\n성공·실패 결과를 보고해 주시면 낡은 패치를 걸러내고 정확도를 계속 높입니다.",
       },
     ],
     visual: {
@@ -199,7 +200,12 @@ export const ko: Dictionary = {
   pricing: {
     title: "요금",
     description:
-      "무료로 시작하고, 절감 효과를 확인한 뒤 필요할 때 충전하세요.\n해결에 실패한 패치는 크레딧으로 복구됩니다.",
+      "공개 베타 기간에는 모든 기능이 100% 무료입니다.\n카드 등록 없이 GitHub 로그인만으로 API 키를 발급해 바로 써보세요.",
+    betaBadge: "공개 베타 · 무료",
+    betaBannerTitle: "공개 베타 기간 전면 무료 (잠금 해제 $0)",
+    betaBannerBody:
+      "실사용 데이터와 정확도를 검증하는 베타 기간 동안 유료 결제는 잠시 닫아두었습니다.\nGitHub로 로그인해 카드 등록 없이 코딩 에이전트를 바로 연결해 보세요.",
+    comingSoon: "베타 종료 후 오픈",
     more: "요금 자세히 보기",
     plansLabel: "요금제",
     billingTitle: "과금 방식",
@@ -257,7 +263,7 @@ export const ko: Dictionary = {
     steps: [
       {
         title: "API 키 받기",
-        body: "GitHub로 로그인한 뒤 대시보드에서 키를 복사하세요.\n무료 체험에는 잠금 해제 5회가 포함되며 카드가 필요 없습니다.",
+        body: "GitHub로 로그인한 뒤 대시보드에서 키를 복사하세요.\n공개 베타 기간에는 카드 등록 없이 모든 잠금 해제가 무료입니다.",
       },
       {
         title: "MCP 서버 추가",
@@ -271,17 +277,17 @@ export const ko: Dictionary = {
     openDashboard: "대시보드 열기",
     agentTitle: "에이전트가 하는 일",
     agentLead:
-      "MCP를 통해 세 가지가 일어납니다.\n크레딧이 드는 것은 두 번째뿐입니다.",
+      "MCP를 통해 세 가지가 일어납니다.\n공개 베타 기간에는 세 가지 모두 무료($0)입니다.",
     actions: [
       {
         name: "검색",
         cost: "무료",
-        body: "에러 메시지를 보내고 일치하는 픽스를 받습니다.\n에러 내용, 원인, 검증 점수, 가격이 포함됩니다.",
+        body: "에러 메시지를 보내고 일치하는 픽스를 받습니다.\n에러 내용, 진단 범위, 검증 점수가 포함됩니다.",
       },
       {
         name: "잠금 해제",
-        cost: "픽스당 결제",
-        body: "검증된 수정 코드를 받아 코드에 적용합니다.\n픽스 가격만큼 크레딧에서 차감됩니다.",
+        cost: "베타 무료",
+        body: "검증된 수정 코드를 받아 코드에 적용합니다.\n공개 베타 기간에는 비용이 차감되지 않습니다.",
       },
       {
         name: "크레딧 복구",
@@ -306,6 +312,7 @@ export const ko: Dictionary = {
       "검증된 수정 코드는 MCP 또는 HTTP API를 통해 코딩 에이전트로만 직접 전달됩니다.",
     unlockTitle: "MCP로 에이전트에 바로 적용",
     priceLine: (price) => `${price} · 무료 체험 5회 포함`,
+    betaFreeLine: "$0 · 공개 베타 기간 전면 무료 (카드 불필요)",
     includes: (score) => [
       `교차 검증 패치 (${score}/100점)`,
       "TypeScript 컴파일러 구문 검증 완료",
@@ -361,6 +368,12 @@ export const ko: Dictionary = {
       cta: (price) => `${price} 크레딧 충전하기`,
       option: (price, plan, headline) => `${price} (${plan}, ${headline}) 선택`,
       checkout: "Polar 결제",
+      betaBalanceValue: "무료 베타",
+      betaBalanceDetail: "베타 기간 무제한 잠금 해제 · 카드 불필요",
+      betaPausedTitle: "유료 결제 안내",
+      betaPausedBadge: "베타 기간 준비 중 (전면 무료)",
+      betaPausedBody:
+        "공개 베타 기간에는 모든 검증 패치를 $0 무료로 이용할 수 있습니다.\n충전 결제는 베타 검증이 완료된 뒤 정식 오픈될 예정입니다.",
     },
   },
 

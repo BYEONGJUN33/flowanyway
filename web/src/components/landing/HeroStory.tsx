@@ -7,6 +7,7 @@ import { LocaleLink, useT } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import { formatUsd } from "@/lib/format";
 import { searchFixes } from "@/lib/search";
+import { site } from "@/lib/site";
 import type { Framework, SolutionPreview } from "@/lib/types";
 import { useFixSearch } from "./FixSearchContext";
 import { heroExamples } from "./hero-examples";
@@ -206,7 +207,7 @@ export function HeroStory({ fixes }: { fixes: SolutionPreview[] }) {
             <div className="mt-3.5 flex items-baseline justify-between border-t border-line-soft pt-2.5 text-xs">
               <span className="text-ink-3">{t.with.costLabel}</span>
               <span className="font-mono text-sm font-semibold text-accent tabular-nums">
-                {formatUsd(fix.priceUsd)}
+                {site.betaFreeMode ? "$0 (Beta)" : formatUsd(fix.priceUsd)}
               </span>
             </div>
           </section>

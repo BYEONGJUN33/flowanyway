@@ -29,7 +29,7 @@ export async function UnlockCard({ fix }: { fix: SolutionPreview }) {
         {t.unlockTitle}
       </h2>
       <p className="mt-1 font-mono text-sm text-ink-2">
-        {t.priceLine(price)}
+        {site.betaFreeMode ? t.betaFreeLine : t.priceLine(price)}
       </p>
 
       <ul className="mt-5 space-y-2.5 text-sm text-ink-2">

@@ -3,6 +3,7 @@ import { cardClass } from "@/components/ui/Card";
 import { LocaleLink, useT } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import { formatUsd } from "@/lib/format";
+import { site } from "@/lib/site";
 import type { SolutionPreview } from "@/lib/types";
 
 export function FixCard({ fix }: { fix: SolutionPreview }) {
@@ -42,7 +43,7 @@ export function FixCard({ fix }: { fix: SolutionPreview }) {
           {t.fixes.saves(formatUsd(fix.estimatedSavingsUsd))}
         </span>
         <span className="font-mono font-medium text-ink tabular-nums">
-          {formatUsd(fix.priceUsd)}
+          {site.betaFreeMode ? t.fixes.betaFreeTag : formatUsd(fix.priceUsd)}
         </span>
       </div>
     </LocaleLink>

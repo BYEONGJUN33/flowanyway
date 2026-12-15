@@ -7,7 +7,13 @@ export const site = {
   copyrightYear: 2026,
   /** PLACEHOLDER: confirm this mailbox exists before launch. */
   supportEmail: "support@flowanyway.com",
+  /** Public Beta Free Mode: keeps Polar billing code intact while pausing charges ($0 unlocks). */
+  betaFreeMode: true,
 } as const;
+
+export function isBetaFreeMode(): boolean {
+  return site.betaFreeMode && process.env.FLOWANYWAY_BETA_FREE !== "false";
+}
 
 export interface NavItem {
   /** Key of the label in the `nav` section of the dictionaries. */

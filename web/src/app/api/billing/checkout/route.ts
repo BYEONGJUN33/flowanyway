@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isLocale, localizeHref } from "@/i18n/config";
-import { billingReturn, signInHref } from "@/lib/site";
+import { billingReturn, isBetaFreeMode, signInHref } from "@/lib/site";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const PLAN_CONFIG: Record<
@@ -31,6 +31,12 @@ export async function GET(req: NextRequest) {
   if (!user) {
     const loginUrl = localizeHref(locale, signInHref);
     return NextResponse.redirect(`${origin}${loginUrl}`);
+  }
+
+  // Billing paused during Public Beta Free Mode (Polar code kept intact below)
+  if (isBetaFreeMode()) {
+    const dashUrl = localizeHref(locale, "/dashboard");
+    return NextResponse.redirect(`${origin}${dashUrl}?billing=beta_free`);
   }
 
   const plan = PLAN_CONFIG[planId] ?? PLAN_CONFIG.builder!;
