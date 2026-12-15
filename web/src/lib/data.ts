@@ -5,7 +5,6 @@ import type { Locale } from "@/i18n/config";
 import { mockPlans } from "./mock-data";
 import {
   buildPublicDiagnosticTeaser,
-  buildPublicSymptomTitle,
   compactVersionLabel,
 } from "./preview-guard";
 import {
@@ -130,6 +129,8 @@ function estimateDiffStats(slug: string, tier: RawSupabasePublicRow["tier"]) {
 
 export interface SearchableFix {
   preview: SolutionPreview;
+  /** Server-only error aliases (NEVER serialized to client HTML or public API). */
+  searchAliases: string[];
   /** Server-only full matching haystack (NEVER serialized to client or API responses). */
   internalIndexText: string;
 }
@@ -138,13 +139,7 @@ function mapRowToSearchable(row: RawSupabasePublicRow): SearchableFix {
   const diffStats = estimateDiffStats(row.slug, row.tier);
   const tags = (row.tags ?? []).slice(0, 4);
   const version = compactVersionLabel(row.version_range);
-  const safeTitle = buildPublicSymptomTitle({
-    title: row.title,
-    frameworkLabel: row.framework,
-    version: row.version_range,
-    errorMessage: row.error_signature,
-    tags,
-  });
+  const safeTitle = row.title.replace(/[\u2014\u2013]/g, "-").trim();
   const diagnosticTeaser = buildPublicDiagnosticTeaser({
     frameworkLabel: row.framework,
     version: row.version_range,
@@ -161,7 +156,6 @@ function mapRowToSearchable(row: RawSupabasePublicRow): SearchableFix {
     frameworkLabel: row.framework,
     version,
     tags,
-    searchAliases: row.search_aliases ?? [],
     errorMessage: row.error_signature,
     rootCause: diagnosticTeaser,
     auditScore: row.verification?.audit_score ?? 91,
@@ -172,10 +166,11 @@ function mapRowToSearchable(row: RawSupabasePublicRow): SearchableFix {
     verifiedAt: (row.verification?.audited_at ?? row.created_at).slice(0, 10),
   };
 
+  const searchAliases = row.search_aliases ?? [];
   const internalIndexText = [
     row.title,
     row.error_signature,
-    ...(row.search_aliases ?? []),
+    ...searchAliases,
     row.framework,
     row.version_range,
     row.root_cause_summary,
@@ -184,7 +179,7 @@ function mapRowToSearchable(row: RawSupabasePublicRow): SearchableFix {
     .join(" ")
     .toLowerCase();
 
-  return { preview, internalIndexText };
+  return { preview, searchAliases, internalIndexText };
 }
 
 function loadLocalSeedFallback(): SearchableFix[] {

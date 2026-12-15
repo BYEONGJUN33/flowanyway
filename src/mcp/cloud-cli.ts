@@ -9,7 +9,7 @@ const API_KEY = (process.env.FLOWANYWAY_API_KEY ?? "").trim();
 function authHeaders(): Record<string, string> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    "User-Agent": "flowanyway-mcp/0.1.1",
+    "User-Agent": "flowanyway-mcp/0.1.2",
   };
   if (API_KEY) {
     headers.Authorization = `Bearer ${API_KEY}`;
@@ -19,7 +19,7 @@ function authHeaders(): Record<string, string> {
 
 const server = new McpServer({
   name: "flowanyway",
-  version: "0.1.1",
+  version: "0.1.2",
 });
 
 server.tool(

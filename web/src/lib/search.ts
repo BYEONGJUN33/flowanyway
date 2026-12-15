@@ -29,11 +29,9 @@ export function searchFixes(
   const scored: Array<{ fix: SolutionPreview; score: number }> = [];
 
   for (const fix of pool) {
-    const aliases = fix.searchAliases ?? [];
     const haystack = [
       fix.title,
       fix.errorMessage,
-      ...aliases,
       fix.frameworkLabel,
       fix.version,
       fix.rootCause,
@@ -49,25 +47,21 @@ export function searchFixes(
       const matchedTokens = queryTokens.filter((token) => haystack.includes(token)).length;
       const typedCoverage = matchedTokens / queryTokens.length;
 
-      const errorTokens = tokenize([fix.errorMessage, ...aliases].join(" "));
+      const errorTokens = tokenize(fix.errorMessage);
       const pasted =
         errorTokens.length === 0
           ? 0
           : errorTokens.filter((token) => raw.includes(token)).length /
             errorTokens.length;
 
-      const exactAliasBoost =
-        fix.errorMessage.toLowerCase().includes(raw) ||
-        aliases.some((a) => a.toLowerCase().includes(raw) || raw.includes(a.toLowerCase()))
-          ? 0.45
-          : 0;
+      const exactBoost = fix.errorMessage.toLowerCase().includes(raw) ? 0.45 : 0;
 
       if (typedCoverage === 1) {
-        score = 1.2 + pasted + exactAliasBoost;
+        score = 1.2 + pasted + exactBoost;
       } else if (typedCoverage >= 0.6) {
-        score = typedCoverage * 0.9 + pasted + exactAliasBoost;
-      } else if (pasted >= PASTE_THRESHOLD || exactAliasBoost > 0) {
-        score = Math.max(pasted, exactAliasBoost);
+        score = typedCoverage * 0.9 + pasted + exactBoost;
+      } else if (pasted >= PASTE_THRESHOLD || exactBoost > 0) {
+        score = Math.max(pasted, exactBoost);
       }
     }
 

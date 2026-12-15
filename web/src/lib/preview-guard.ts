@@ -13,13 +13,6 @@ const PRESCRIPTIVE_FIX_PATTERNS: RegExp[] = [
   /\b(instead\s+of|configured\s+.{0,30}\s+through|moved\s+.{0,30}\s+into|reference\s+it|unwrap|must\s+be|needs?\s+(to|two)|should\s+be|switch\s+to|replace\s+with|workaround|solution\s+is|fix\s+by|pinning|getUser|getSession)\b/i,
 ];
 
-const TITLE_RESIDUAL_HINT_PATTERNS: RegExp[] = [
-  /@[a-z][a-z0-9-]*/i,
-  /\b(unwrap|React\.use|getUser|getSession|globalThis|postinstall|extendTailwindMerge|token_hash|verifyOtp|ON\s+CONFLICT|req\.text|runtime\s*=|force-dynamic|search_path|OPTIONS\s+handler|Access-Control|after\(\)|Server\s+Action|WebSocket|Pool\b|metadataBase\s+in\s+the\s+root|use\s+client|use\s+server|pinning|instead\s+of)\b/i,
-  /^(Replace|Use|Pin|Set|Add|Wrap|Switch|Enable|Disable|Call|Pass|Configure|Move|Export|Import|Cache|Run)\s+/i,
-  /\b(by\s+[a-z]+ing|using\s+|via\s+|with\s+(a\s+)?(safe|transactional|custom|explicit|proper|normalized))\b/i,
-];
-
 function sanitizeText(input: string): string {
   return input.replace(/[\u2014\u2013]/g, "-").replace(/\s+/g, " ").trim();
 }
@@ -36,72 +29,6 @@ export function compactVersionLabel(version: string): string {
     return "affected versions";
   }
   return clean;
-}
-
-/**
- * Strips actionable fix hints ("by using @reference", "with extendTailwindMerge",
- * "(use @theme inline...)", "Replace getSession() with getUser()") from public titles
- * so only the error symptom and framework context are shown before unlock.
- */
-export function buildPublicSymptomTitle(input: {
-  title: string;
-  frameworkLabel: string;
-  version: string;
-  errorMessage: string;
-  tags: string[];
-}): string {
-  let candidate = sanitizeText(input.title)
-    .replace(
-      /\s*\((?:use|using|set|add|pass|call|replace|wrap|pin|via|by|there is no)\b[^)]*\)/gi,
-      "",
-    )
-    .replace(
-      /\s+by\s+(?:using|caching|exporting|adding|moving|running|setting|wrapping|passing|pinning|calling|switching|replacing|configuring|enabling|disabling|creating|updating|importing|checking|validating|normalizing|forwarding|handling)\b.*$/i,
-      "",
-    )
-    .replace(/\s+using\s+.*$/i, "")
-    .replace(
-      /\s+with\s+(?:a\s+safe|a\s+transactional|extendTailwindMerge|getUser|React\.use|@|token_hash|Pool\b|OPTIONS\b|raw\s+body).*$/i,
-      "",
-    )
-    .replace(
-      /:\s*(?:unwrap|use|call|set|add|replace|pin|wrap|switch|pass|enable|disable|move|import|export|configure|how\s+to|make\s+.*follow)\b.*$/i,
-      "",
-    )
-    .replace(/[\s:,-]+$/, "")
-    .trim();
-
-  const isCleanSymptom =
-    candidate.length >= 16 &&
-    !TITLE_RESIDUAL_HINT_PATTERNS.some((p) => p.test(candidate));
-
-  if (isCleanSymptom) {
-    return candidate;
-  }
-
-  // Fallback: crisp symptom-only title derived from framework + sanitized error snippet or tags
-  const rawErr = sanitizeText(input.errorMessage)
-    .replace(/^No compiler or runtime error\.\s*Silent symptom:\s*/i, "")
-    .replace(/^Symptom only\s*\([^)]*\):\s*/i, "")
-    .trim();
-
-  const errFirstClause = rawErr.split(/[.!?\n]/)[0]?.trim() ?? "";
-  const safeErr =
-    errFirstClause.length >= 12 &&
-    errFirstClause.length <= 92 &&
-    !TITLE_RESIDUAL_HINT_PATTERNS.some((p) => p.test(errFirstClause))
-      ? errFirstClause
-      : null;
-
-  if (safeErr) {
-    return `${input.frameworkLabel}: ${safeErr}`;
-  }
-
-  const versionTag = compactVersionLabel(input.version);
-  const tagHint = input.tags.slice(0, 2).join(" / ");
-  return tagHint
-    ? `${input.frameworkLabel} (${versionTag}): ${tagHint} error`
-    : `${input.frameworkLabel} (${versionTag}) runtime/build issue`;
 }
 
 /**

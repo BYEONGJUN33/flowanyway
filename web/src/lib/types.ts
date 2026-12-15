@@ -31,8 +31,6 @@ export interface SolutionPreview {
   version: string;
   /** Extra context badges, e.g. "app-router", "rls". */
   tags: string[];
-  /** Alternative error messages / codes that map to the same root cause. */
-  searchAliases?: string[];
   /** The raw error message as the developer sees it. */
   errorMessage: string;
   /** Free root-cause summary. */

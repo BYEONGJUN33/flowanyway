@@ -28,7 +28,7 @@ function scoreServerMatch(
   const tokens = qLower.split(/[^a-z0-9_@/-]+/).filter((t) => t.length >= 2);
   if (tokens.length === 0) return 0;
 
-  const aliases = fix.searchAliases ?? [];
+  const aliases = entry.searchAliases;
   const haystack = entry.internalIndexText;
 
   let hits = 0;

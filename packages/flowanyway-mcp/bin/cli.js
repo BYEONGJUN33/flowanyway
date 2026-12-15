@@ -11,7 +11,7 @@ const API_KEY = (process.env.FLOWANYWAY_API_KEY ?? "").trim();
 function authHeaders() {
   const headers = {
     "Content-Type": "application/json",
-    "User-Agent": "flowanyway-mcp/0.1.1",
+    "User-Agent": "flowanyway-mcp/0.1.2",
   };
   if (API_KEY) {
     headers.Authorization = `Bearer ${API_KEY}`;
@@ -21,7 +21,7 @@ function authHeaders() {
 
 const server = new McpServer({
   name: "flowanyway",
-  version: "0.1.1",
+  version: "0.1.2",
 });
 
 server.tool(
