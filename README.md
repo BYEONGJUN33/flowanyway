@@ -1,20 +1,55 @@
-# FlowAnyway (`flowanyway.com`)
+# FlowAnyway
 
-> *"Bug hit? Keep your coding flow, anyway."*
-> Verified bug-fix cache & MCP marketplace for vibe coders and AI agents.
+AI 코딩 도구가 오류를 만나면, 검증된 해결책을 스스로 찾아 쓰게 하는 서비스입니다.
+**수요가 없다는 것을 숫자로 확인하고, 홍보 전에 종료했습니다.**
 
-## Project Structure
+- **기간**: 2026.12.10 ~ 16 (약 1주)
+- **역할**: 1명. 기획, 방향 결정, 배포, 검증
+- **기술**: Next.js, React, TypeScript, Supabase, MCP, Vercel, Cloudflare
 
-- `src/security/scanner.ts` — Hard-reject Secret Leak, Prompt Injection, and Malicious Shell Command scanner + 256-bit API Key SHA-256 hashing + `<FLOWANYWAY_VERIFIED_PATCH_DATA>` human-approval safety envelope.
-- `src/seed-factory/generate.ts` — Claude API automated seed factory producing schema-validated, security-scanned patches split into free public previews (`data/solutions_public.json`) and sealed paid payloads (`data/solutions_payload.json`).
-- `src/mcp/server.ts` — FlowAnyway MCP stdio server exposing `search_solutions` (free), `unlock_solution` (free-trial/credit gated), `report_solution_outcome` (100% auto-refund on fail & <60% auto-archive), and `publish_solution` (security-gated).
-- `supabase/migrations/001_init_flowanyway.sql` — Supabase PostgreSQL + `pgvector` schema with strict Row Level Security (RLS) separating public GEO previews from sealed payloads.
+## 한눈에 보기
 
-## Quick Commands
+| | |
+| --- | --- |
+| **문제** | 여러 AI가 같은 오류를 풀며 토큰을 반복해서 쓴다고 봤습니다 |
+| **해결** | 해결책을 검색하고, 적용하고, 결과를 알려 주는 MCP 서비스를 만들어 배포했습니다 |
+| **결과** | 만드는 동안 실행한 명령 150번 중 오류는 23번, 도울 수 있었던 것은 0번이었습니다 |
+| **판단** | 최신 오류만 모으는 방향도 시도했지만 근본적인 해결이 아니라서 멈췄습니다 |
 
-```bash
-npm run test:security   # Run security & prompt-injection self-tests
-npm run seed:generate   # Generate & verify seed bug solutions via Claude API (.env.local)
-npm run mcp:demo        # Run end-to-end AI agent MCP simulation
-npm run typecheck       # Run TypeScript strict check
-```
+## 동작 순서
+
+1. 오류가 나면 AI 코딩 도구가 MCP로 증상을 검색합니다. (`search_solutions`)
+2. 맞는 해결책이 있으면 본문을 열어 적용합니다. (`unlock_solution`)
+3. 성공했는지 실패했는지 서버에 알려 줍니다. (`report_solution_outcome`)
+
+## 구성
+
+| 폴더 | 하는 일 |
+| --- | --- |
+| [`web`](web) | 웹 화면과 서버 API. 한국어와 영어 지원 |
+| [`packages/flowanyway-mcp`](packages/flowanyway-mcp) | 명령 한 줄로 AI 도구에 연결하는 npm 패키지 |
+| [`supabase/migrations`](supabase/migrations) | 표, 접근 권한(RLS), 함수 변경 기록 7개 |
+| [`src/security`](src/security) | 비밀 키와 위험한 명령이 섞인 해결책을 걸러 내는 검사 |
+| [`src/seed-factory`](src/seed-factory) | Claude API로 해결책 초안을 만들고 형식을 검사하는 도구 |
+| [`benchmarks`](benchmarks) | AI가 정말 못 푸는 오류인지 시험하려고 만든 사례 10개. 돌려 보기 전에 종료해서 결과는 없습니다 |
+| [`reusable-kit`](reusable-kit) | 다음 프로젝트에 다시 쓰려고 정리한 부분 |
+
+## 막혔던 순간
+
+### AI가 보안 점검을 통과했다고 했지만 아니었습니다
+
+다른 AI 세션에 공격자 입장에서 점검하게 하자 문제가 나왔고, 점검하고 고치기를 3번 반복했습니다.
+
+| 찾은 문제 | 고친 방법 |
+| --- | --- |
+| 공개 키로 해결책 105개를 모두 볼 수 있음 | 공개 권한을 없애고 서버에서만 조회 |
+| DB 함수를 로그인 없이 실행할 수 있음 | 실행 권한 회수 |
+| 화면에는 안 보이지만 HTML에 검색용 단어 43KB가 담겨 나감 | 응답에서 해당 값 제거 |
+
+### AI가 똑똑해질수록 필요 없어지는 서비스였습니다
+
+AI가 아직 모르는 최신 오류를 모으는 방향으로 바꿔 봤지만 근본적인 해결은 아니었습니다. 자세한 과정은 [복기 노트](RETROSPECTIVE.md)에 있습니다.
+
+## 배운 점
+
+다 만든 뒤에야 가치가 없다는 것을 알았습니다. 다음부터는 만들기 전에 필요한 사람이 있는지부터 확인합니다.

@@ -49,7 +49,7 @@
 
 ## 5. 다음 서비스 코딩 전 꼭 읽을 필수 검문소
 
-새 아이디어가 떠올라 코딩을 시작하고 싶을 때, **코드 1줄 짜기 전에 반드시 이 항목부터 통과**시킨다. ([PRE_BUILD_GATE.md](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/06-checklists/PRE_BUILD_GATE.md))
+새 아이디어가 떠올라 코딩을 시작하고 싶을 때, **코드 1줄 짜기 전에 반드시 이 항목부터 통과**시킨다. ([PRE_BUILD_GATE.md](reusable-kit/06-checklists/PRE_BUILD_GATE.md))
 
 ### A. AI 예스맨 본능 잠그기 (영구 규칙 금지 · 새 창 분리 원칙)
 - **주의 (해외 전문가 경고 - Context Poisoning)**: Claude Code 총괄 **Boris Cherny**와 **Simon Willison**이 경고하듯, 영구 전역 규칙(`CLAUDE.md`, `GEMINI.md`, `/learn`)에 "항상 내 기획을 비판해라" 같은 긴 규칙을 넣어두면 매 대화마다 컨텍스트가 오염되어 **평소 코딩 작업의 AI 품질과 지시 이행률까지 떨어진다.**
@@ -96,19 +96,19 @@
 
 ## 6. 그대로 남은 내 재사용 자산 (`reusable-kit` 폴더에 정리 완료)
 
-다른 서비스를 만들 때 헤매지 않도록, 바로 복사해 쓸 핵심 파일만 따로 모아 `flowanyway/reusable-kit/` ([README.md](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/README.md)) 폴더에 번호별로 정리해 두었습니다.
+다른 서비스를 만들 때 헤매지 않도록, 바로 복사해 쓸 핵심 파일만 따로 모아 `flowanyway/reusable-kit/` ([README.md](reusable-kit/README.md)) 폴더에 번호별로 정리해 두었습니다.
 
 | 번호·묶음 | 모아둔 핵심 파일 | 새 서비스 만들 때 바꿀 부분 |
 |---|---|---|
-| **01. GEO·검색 노출 세트**<br>*(Recap 및 GEO 외주용)* | [starter-geo-template.ts](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/01-geo-seo/starter-geo-template.ts)<br>[robots.ts](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/01-geo-seo/robots.ts) / [sitemap.ts](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/01-geo-seo/sitemap.ts) / [llms-route.ts](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/01-geo-seo/llms-route.ts) | `SITE_GEO_CONFIG` 안의 **도메인·서비스 소개·예상 질문(FAQ)** 글자만 교체하면 AI 로봇 허용 + 사이트맵 + `/llms.txt` + `JSON-LD` 명찰 완성 |
-| **02. 로그인·DB 보안 세트** | [supabase-security-must-haves.sql](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/02-supabase-auth-security/supabase-security-must-haves.sql)<br>[server.ts](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/02-supabase-auth-security/server.ts) / [client.ts](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/02-supabase-auth-security/client.ts)<br>[github-login-route.ts](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/02-supabase-auth-security/auth-routes/github-login-route.ts) 외 2개 | Supabase URL/키만 교체. 새 테이블·함수 만들 때마다 SQL 파일 안의 **RLS 잠금 + `REVOKE EXECUTE` + 90일 로그 자동 삭제** 규칙 그대로 적용 |
-| **03. 글로벌 달러 결제 세트** | [checkout-route.ts](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/03-polar-billing/checkout-route.ts)<br>[polar-webhook-route.ts](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/03-polar-billing/polar-webhook-route.ts)<br>[TopUpSelector.tsx](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/03-polar-billing/TopUpSelector.tsx) | 바이럴 서비스에 $1~$3 단건 결제 붙일 때 Polar 상품 ID와 웹훅 시크릿만 교체 (중복 충전·환불 회수 방어 내장) |
-| **04. 한/영 다국어 세트** | [next.config.ts](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/04-i18n-multilingual/next.config.ts) / [config.ts](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/04-i18n-multilingual/config.ts)<br>[LanguageSwitcher.tsx](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/04-i18n-multilingual/LanguageSwitcher.tsx) | 영어(`/`) + 한국어(`/ko`) 글로벌 동시 출시할 때 그대로 복사 |
-| **05. 약관·정책 방어 세트** | [LEGAL_KEY_RULES.md](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/05-legal-pages/LEGAL_KEY_RULES.md)<br>[LegalPage.tsx](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/05-legal-pages/LegalPage.tsx) 외 3개 | 보수적 배상 한도·위탁사 명시·내부 수치 비공개 원칙 체크 후 서비스명과 이메일만 교체 |
-| **06. 배포·레드팀 점검표** | [LAUNCH_AND_REDTEAM_GUIDE.md](file:///C:/Users/bbk68/.gemini/antigravity/scratch/flowanyway/reusable-kit/06-checklists/LAUNCH_AND_REDTEAM_GUIDE.md) | Cloudflare 회색 구름 DNS, 무료 `support@` 이메일, 구글/빙 등록 순서 + **출시 직전 다른 AI에게 공격시키는 복붙 프롬프트** |
+| **01. GEO·검색 노출 세트**<br>*(Recap 및 GEO 외주용)* | [starter-geo-template.ts](reusable-kit/01-geo-seo/starter-geo-template.ts)<br>[robots.ts](reusable-kit/01-geo-seo/robots.ts) / [sitemap.ts](reusable-kit/01-geo-seo/sitemap.ts) / [llms-route.ts](reusable-kit/01-geo-seo/llms-route.ts) | `SITE_GEO_CONFIG` 안의 **도메인·서비스 소개·예상 질문(FAQ)** 글자만 교체하면 AI 로봇 허용 + 사이트맵 + `/llms.txt` + `JSON-LD` 명찰 완성 |
+| **02. 로그인·DB 보안 세트** | [supabase-security-must-haves.sql](reusable-kit/02-supabase-auth-security/supabase-security-must-haves.sql)<br>[server.ts](reusable-kit/02-supabase-auth-security/server.ts) / [client.ts](reusable-kit/02-supabase-auth-security/client.ts)<br>[github-login-route.ts](reusable-kit/02-supabase-auth-security/auth-routes/github-login-route.ts) 외 2개 | Supabase URL/키만 교체. 새 테이블·함수 만들 때마다 SQL 파일 안의 **RLS 잠금 + `REVOKE EXECUTE` + 90일 로그 자동 삭제** 규칙 그대로 적용 |
+| **03. 글로벌 달러 결제 세트** | [checkout-route.ts](reusable-kit/03-polar-billing/checkout-route.ts)<br>[polar-webhook-route.ts](reusable-kit/03-polar-billing/polar-webhook-route.ts)<br>[TopUpSelector.tsx](reusable-kit/03-polar-billing/TopUpSelector.tsx) | 바이럴 서비스에 $1~$3 단건 결제 붙일 때 Polar 상품 ID와 웹훅 시크릿만 교체 (중복 충전·환불 회수 방어 내장) |
+| **04. 한/영 다국어 세트** | [next.config.ts](reusable-kit/04-i18n-multilingual/next.config.ts) / [config.ts](reusable-kit/04-i18n-multilingual/config.ts)<br>[LanguageSwitcher.tsx](reusable-kit/04-i18n-multilingual/LanguageSwitcher.tsx) | 영어(`/`) + 한국어(`/ko`) 글로벌 동시 출시할 때 그대로 복사 |
+| **05. 약관·정책 방어 세트** | [LEGAL_KEY_RULES.md](reusable-kit/05-legal-pages/LEGAL_KEY_RULES.md)<br>[LegalPage.tsx](reusable-kit/05-legal-pages/LegalPage.tsx) 외 3개 | 보수적 배상 한도·위탁사 명시·내부 수치 비공개 원칙 체크 후 서비스명과 이메일만 교체 |
+| **06. 배포·레드팀 점검표** | [LAUNCH_AND_REDTEAM_GUIDE.md](reusable-kit/06-checklists/LAUNCH_AND_REDTEAM_GUIDE.md) | Cloudflare 회색 구름 DNS, 무료 `support@` 이메일, 구글/빙 등록 순서 + **출시 직전 다른 AI에게 공격시키는 복붙 프롬프트** |
 
 > **다음 프로젝트에서 AI에게 시키는 한 줄 명령어**  
-> `"C:\Users\bbk68\.gemini\antigravity\scratch\flowanyway\reusable-kit 폴더를 참고해서 내 새 프로젝트에 GEO 세트랑 보안 규칙을 맞게 적용해 줘."`
+> `"reusable-kit 폴더를 참고해서 내 새 프로젝트에 GEO 세트랑 보안 규칙을 맞게 적용해 줘."`
 
 - **보유 도메인**: `flowanyway.com` (현재 유지비 0원, 언제든 새 서비스로 DNS 연결만 바꿔 재사용 가능)
 

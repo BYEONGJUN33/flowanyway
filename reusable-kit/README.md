@@ -19,6 +19,6 @@
 ## 새 프로젝트에서 AI에게 시키는 한 줄 명령어 예시
 
 ```text
-C:\Users\bbk68\.gemini\antigravity\scratch\flowanyway\reusable-kit 폴더 안의 코드를 참고해서,
+reusable-kit 폴더 안의 코드를 참고해서,
 지금 내 프로젝트에 01-geo-seo(GEO 세트)랑 02-supabase-auth-security(보안 규칙)를 서비스 주제에 맞게 적용해 줘.
 ```
