@@ -32,7 +32,7 @@
 | **Supabase (로그인 + RLS 보안)** | 화면에서만 데이터를 가리면 해킹당한다는 사실. DB 테이블과 함수(`REVOKE`, `service_role`) 자체를 잠그는 진짜 보안 감각 |
 | **Cloudflare + Vercel 연결** | 내 도메인에 무료로 서버를 붙이고(회색 구름 DNS 전용), 무료로 `support@도메인` 이메일을 내 지메일로 포워딩하는 법 |
 | **Polar 해외 결제 & 웹훅** | 개인 신분으로 글로벌 달러 단건 결제를 붙이는 법, 결제 중복 충전이나 환불 악용을 막는 구조 |
-| **GEO 세팅** (`llms.txt`, Search Console, Bing) | 구글뿐 아니라 ChatGPT·Claude가 내 사이트를 잘 읽고 추천하게 만드는 세팅법 **(추후 GEO 외주 무기로 활용 가능)** |
+| **GEO 세팅** (`llms.txt`, Search Console, Bing) | 구글뿐 아니라 ChatGPT·Claude가 내 사이트를 잘 읽고 추천하게 만드는 세팅법 **(향후 신규 서비스 출시 시 즉시 재사용 가능)** |
 | **다른 AI로 교차검증(레드팀)** | 코드를 짠 AI의 "완료했습니다" 보고를 그대로 믿지 않고, 새 세션의 다른 AI에게 밖에서 직접 찔러보게 시키는 검증법 |
 | **벤치마크 하네스 구축** | 감이 아니라 자동 테스트(`verify.mjs`)로 AI의 실제 성공/실패를 측정하는 방법 |
 
@@ -43,7 +43,7 @@
 1. **기획에 허점이 있었다**: 모델이 발전할수록 에러는 줄어든다. 해결책을 중간에서 유통하는 서비스는 갈수록 필요가 없어지므로 오래 볼 가치가 없었다.
 2. **보이지 않는 고통에는 돈을 안 낸다**: 요즘 AI는 에러가 나도 백그라운드에서 혼자 재시도해 고친 뒤 결과만 보여준다. 사용자가 고통을 못 느끼니 지갑도 열리지 않는다.
 3. **음식 맛보다 식당 인테리어를 먼저 지었다**: 핵심 결과물(진짜 AI가 못 푸는 문제인가?) 시식은 맨 뒤로 미루고, 웹사이트·보안·결제·약관부터 완성하느라 "사업이 잘 굴러가고 있다"는 착시에 빠졌다.
-4. **판매자인 내 사정에서 출발했다**: 구매자의 실제 행동이 아니라 "내 크레딧 $100를 현금화하고 싶다"는 내 목표에서 역산해 수요를 합리화했다.
+4. **공급자 관점에서 출발했다**: 사용자의 실제 지불 행동이 아니라 "보유한 크레딧 자원으로 빠르게 수익화 모델을 실험해 보자"는 공급자 목표에서 역산해 수요를 낙관적으로 해석했다.
 
 ---
 
@@ -64,7 +64,7 @@
 4. 코딩을 한 줄도 안 하고 오늘 1시간 안에 이 가설이 진짜인지 확인해 볼 수동 실험 방법 1가지
 ```
 
-### B. 그럴듯한 "말빨 합리화"에 안 속는 법 (말 금지 · 숫자 원칙)
+### B. 그럴듯한 "논리적 합리화"에 속지 않는 법 (말 금지 · 숫자 원칙)
 중간에 *"어? 이거 문제 아닌가?"* 하고 찝찝한 의심이 들었을 때, AI나 내가 **"~하면 해결됩니다"라고 말(논리)로 해명하면 100% 위험 신호**다. 말로는 세상에 안 되는 사업이 없다.
 - **방지 규칙**: 의심이 들면 말로 설득하지 말고 즉시 멈춘 뒤, **"말 말고 내 실제 기록이나 샘플 3개를 지금 바로 돌려서 몇 건인지 숫자로 찍어보자"**고 강제한다.
 
@@ -100,7 +100,7 @@
 
 | 번호·묶음 | 모아둔 핵심 파일 | 새 서비스 만들 때 바꿀 부분 |
 |---|---|---|
-| **01. GEO·검색 노출 세트**<br>*(Recap 및 GEO 외주용)* | [starter-geo-template.ts](reusable-kit/01-geo-seo/starter-geo-template.ts)<br>[robots.ts](reusable-kit/01-geo-seo/robots.ts) / [sitemap.ts](reusable-kit/01-geo-seo/sitemap.ts) / [llms-route.ts](reusable-kit/01-geo-seo/llms-route.ts) | `SITE_GEO_CONFIG` 안의 **도메인·서비스 소개·예상 질문(FAQ)** 글자만 교체하면 AI 로봇 허용 + 사이트맵 + `/llms.txt` + `JSON-LD` 명찰 완성 |
+| **01. GEO·검색 노출 세트**<br>*(신규 서비스 공통 적용용)* | [starter-geo-template.ts](reusable-kit/01-geo-seo/starter-geo-template.ts)<br>[robots.ts](reusable-kit/01-geo-seo/robots.ts) / [sitemap.ts](reusable-kit/01-geo-seo/sitemap.ts) / [llms-route.ts](reusable-kit/01-geo-seo/llms-route.ts) | `SITE_GEO_CONFIG` 안의 **도메인·서비스 소개·예상 질문(FAQ)** 글자만 교체하면 AI 로봇 허용 + 사이트맵 + `/llms.txt` + `JSON-LD` 명찰 완성 |
 | **02. 로그인·DB 보안 세트** | [supabase-security-must-haves.sql](reusable-kit/02-supabase-auth-security/supabase-security-must-haves.sql)<br>[server.ts](reusable-kit/02-supabase-auth-security/server.ts) / [client.ts](reusable-kit/02-supabase-auth-security/client.ts)<br>[github-login-route.ts](reusable-kit/02-supabase-auth-security/auth-routes/github-login-route.ts) 외 2개 | Supabase URL/키만 교체. 새 테이블·함수 만들 때마다 SQL 파일 안의 **RLS 잠금 + `REVOKE EXECUTE` + 90일 로그 자동 삭제** 규칙 그대로 적용 |
 | **03. 글로벌 달러 결제 세트** | [checkout-route.ts](reusable-kit/03-polar-billing/checkout-route.ts)<br>[polar-webhook-route.ts](reusable-kit/03-polar-billing/polar-webhook-route.ts)<br>[TopUpSelector.tsx](reusable-kit/03-polar-billing/TopUpSelector.tsx) | 바이럴 서비스에 $1~$3 단건 결제 붙일 때 Polar 상품 ID와 웹훅 시크릿만 교체 (중복 충전·환불 회수 방어 내장) |
 | **04. 한/영 다국어 세트** | [next.config.ts](reusable-kit/04-i18n-multilingual/next.config.ts) / [config.ts](reusable-kit/04-i18n-multilingual/config.ts)<br>[LanguageSwitcher.tsx](reusable-kit/04-i18n-multilingual/LanguageSwitcher.tsx) | 영어(`/`) + 한국어(`/ko`) 글로벌 동시 출시할 때 그대로 복사 |
@@ -116,6 +116,6 @@
 
 ## 7. 나의 다음 행보
 
-1. **하던 것 먼저 끝내기**: 제작 중이던 **채팅 Recap 서비스 마무리 + 이번에 배운 GEO 적용** (포트폴리오 완성 및 필요 시 GEO 세팅 외주 수익화).
+1. **하던 것 먼저 끝내기**: 제작 중이던 **채팅 Recap 서비스 마무리 + 이번에 배운 GEO 적용** (포트폴리오 고도화 및 실서비스 운영 검증).
 2. **문제 탐색 습관 유지**: Reddit, X(트위터) 등 글로벌 커뮤니티에서 사람들이 실제로 겪는 불편함과 유행 계속 수집.
 3. **재미·바이럴 서비스 도전**: 빅테크가 흡수하지 못하고 사람들의 반응(공유·캡처)이 하루 만에 눈에 보이는 가벼운 바이럴 웹 서비스 실험.

@@ -21,6 +21,9 @@ export const ko: Dictionary = {
 
   common: {
     skipToContent: "본문으로 건너뛰기",
+    archiveNotice:
+      "출시 후 제품 가설 검증을 마치고 종료한 포트폴리오 아카이브 데모입니다.",
+    archiveLinkLabel: "복기 노트 보기 ↗",
     signIn: "GitHub로 로그인",
     signOut: "로그아웃",
     home: (name) => `${name} 홈`,

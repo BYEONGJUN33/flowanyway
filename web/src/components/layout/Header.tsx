@@ -16,6 +16,19 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line-soft bg-canvas/85 backdrop-blur-md">
+      <div className="border-b border-line-soft bg-surface/90 py-1.5 text-xs text-ink-2">
+        <Container className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center">
+          <span>{t.common.archiveNotice}</span>
+          <a
+            href="https://github.com/BYEONGJUN33/flowanyway/blob/main/RETROSPECTIVE.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-accent hover:underline"
+          >
+            {t.common.archiveLinkLabel}
+          </a>
+        </Container>
+      </div>
       <Container className="flex h-14 items-center gap-4 md:gap-6 lg:gap-8">
         <Logo />
         <nav

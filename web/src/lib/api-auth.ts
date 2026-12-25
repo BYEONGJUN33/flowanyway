@@ -32,10 +32,22 @@ export function checkApiRateLimit(identifier: string): {
   return { allowed: true, retryAfterSec: 0 };
 }
 
+/**
+ * Extract client IP safely on Vercel behind DNS-only (grey-cloud) Cloudflare.
+ * Because Cloudflare proxy is off by default, `cf-connecting-ip` is only trusted
+ * when TRUST_CLOUDFLARE_PROXY=1 is explicitly enabled; otherwise Vercel's edge
+ * headers (`x-vercel-forwarded-for`, `x-real-ip`) take precedence to prevent header spoofing.
+ * Note: In-memory `buckets` above acts as per-isolate burst protection while
+ * authenticated quota/credit state is enforced transactionally in Supabase/Postgres.
+ */
 export function getClientIp(req: NextRequest): string {
+  if (process.env.TRUST_CLOUDFLARE_PROXY === "1") {
+    const cfIp = req.headers.get("cf-connecting-ip")?.trim();
+    if (cfIp) return cfIp;
+  }
   return (
-    req.headers.get("cf-connecting-ip") ??
-    req.headers.get("x-real-ip") ??
+    req.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ??
+    req.headers.get("x-real-ip")?.trim() ??
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     "anonymous"
   );

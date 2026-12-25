@@ -21,6 +21,9 @@ export const en = {
 
   common: {
     skipToContent: "Skip to content",
+    archiveNotice:
+      "Archived portfolio demo — sunset after post-launch product validation.",
+    archiveLinkLabel: "Read retrospective ↗",
     signIn: "Sign in with GitHub",
     signOut: "Sign out",
     home: (name: string) => `${name} home`,
