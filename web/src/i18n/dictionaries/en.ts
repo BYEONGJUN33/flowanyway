@@ -22,7 +22,7 @@ export const en = {
   common: {
     skipToContent: "Skip to content",
     archiveNotice:
-      "Archived portfolio demo — sunset after post-launch product validation.",
+      "Portfolio demo — closed after launch upon finding a core flaw in the idea.",
     archiveLinkLabel: "Read retrospective ↗",
     signIn: "Sign in with GitHub",
     signOut: "Sign out",
